@@ -19,10 +19,12 @@ const CategoryCard = ({ kategori }) => {
             className="w-6 h-6 mr-2"
           />
         )}
-        <h2 className="text-lg font-bold text-black">{kategori.kategori}</h2>
-        <span className="text-gray-500 font-normal text-sm ml-2">
-          Singkatan: {kategori.singkatan}
-        </span>
+        <div className="flex flex-col">
+          <h2 className="text-lg font-bold text-black">{kategori.kategori}</h2>
+          <span className="text-gray-500 font-normal text-sm">
+            Singkatan: {kategori.singkatan}
+          </span>
+        </div>
         {kategori.soal.length > 2 && (
           <div className="ml-auto flex items-center">
             {expanded ? (
