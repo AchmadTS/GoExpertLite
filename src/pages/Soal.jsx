@@ -63,6 +63,7 @@ const CategoryCard = ({ kategori }) => {
 
 const BukuSoal = () => {
   const [data, setData] = useState([]);
+  const [menuBuku, setMenuBuku] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
       const url = "http://192.168.117.112:3001/api/buku-sakti";
@@ -82,9 +83,7 @@ const BukuSoal = () => {
       try {
         const response = await fetch(url, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
         const result = await response.json();
@@ -108,6 +107,67 @@ const BukuSoal = () => {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    const fetchMenu = async () => {
+      const url =
+        "https://api.ganeshaoperationexpert.com/buku-sakti/api/v1/buku-sakti/menu-buku-soal";
+      const payload = {
+        list_id_produk: [
+          32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257,
+          32852, 33467, 33577, 33619, 33674, 33708, 33576, 102424, 102425,
+          102426, 102427, 102428, 102429, 102430, 102431, 33520, 33296, 32796,
+          39255, 40652, 33210, 42986, 33366, 38522, 39005, 102415, 102414,
+          38734, 33468, 33295,
+        ],
+      };
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (result.data) {
+          const combinedMenu = [
+            ...result.data.other_products.map((item) => ({
+              id: item.id_jenis,
+              nama: item.label,
+            })),
+            ...result.data.buku_sakti.map((item) => ({
+              id: item.id_jenis,
+              nama: item.label,
+            })),
+          ];
+
+          const transformedMenu = combinedMenu.reduce((acc, item) => {
+            if (
+              ["Empati Wajib", "Empati Mandiri", "Latihan Extra"].includes(
+                item.nama
+              )
+            ) {
+              if (!acc.find((opt) => opt.nama === "Buku Sakti")) {
+                acc.push({ id: "buku-sakti", nama: "Buku Sakti" });
+              }
+            } else {
+              acc.push(item);
+            }
+            return acc;
+          }, []);
+
+          setMenuBuku(transformedMenu);
+        }
+      } catch (error) {
+        console.error("Error fetching menu buku:", error);
+      }
+    };
+
+    fetchMenu();
+  }, []);
+
   return (
     <div className="w-full bg-gray-100 min-h-screen flex flex-col">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
@@ -115,7 +175,15 @@ const BukuSoal = () => {
           <span className="font-bold text-lg">Buku Soal</span>
         </div>
         <select className="bg-white text-black px-3 py-3 rounded-lg">
-          <option>Buku Sakti</option>
+          {menuBuku.length > 0 ? (
+            menuBuku.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.nama}
+              </option>
+            ))
+          ) : (
+            <option>Loading...</option>
+          )}
         </select>
       </div>
       <div className="p-4 flex-1">
@@ -137,9 +205,7 @@ const BukuSoal = () => {
         </div>
       </div>
       <footer className="w-full py-4 bg-gray-200 text-center text-sm text-gray-700">
-        Developed By {" "}
-        <a href="https://github.com/Achmadts/">Achmad Tirto Sudiro</a> &copy;
-        2025
+        Developed By Achmad Tirto Sudiro c 2025
       </footer>
     </div>
   );
