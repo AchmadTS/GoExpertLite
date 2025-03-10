@@ -1,12 +1,71 @@
 import React, { useEffect, useState } from "react";
+import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
+
+const CategoryCard = ({ kategori }) => {
+  const [expanded, setExpanded] = useState(false);
+  const soalToDisplay = expanded ? kategori.soal : kategori.soal.slice(0, 2);
+
+  return (
+    <div className="mb-6 w-full">
+      <div className="flex items-center">
+        {kategori.icon && (
+          <img
+            src={kategori.icon}
+            alt={kategori.kategori}
+            className="w-6 h-6 mr-2"
+          />
+        )}
+        <h2 className="text-lg font-bold text-black">{kategori.kategori}</h2>
+        <span className="text-gray-500 font-normal text-sm ml-2">
+          Singkatan: {kategori.singkatan}
+        </span>
+        {kategori.soal.length > 2 && (
+          <button
+            className="ml-auto flex items-center text-blue-600"
+            onClick={() => setExpanded(!expanded)}
+          >
+            <ArrowDropDownCircleIcon
+              className={`transition-transform duration-200 text-red-600 ${
+                expanded ? "rotate-180" : ""
+              }`}
+            />
+            <span className="ml-1 text-sm">
+              {expanded ? "" : ""}
+            </span>
+          </button>
+        )}
+      </div>
+      {soalToDisplay.map((soal, i) => (
+        <div key={i} className="bg-white shadow-md rounded-lg p-4 mt-2 border">
+          <div className="flex justify-between items-center">
+            <div>
+              <span className="bg-gray-200 px-2 py-1 rounded text-sm font-semibold inline-block mb-1">
+                {soal.kode_paket}
+              </span>
+              <p className="font-medium text-gray-700 text-sm">
+                {soal.deskripsi_paket}
+              </p>
+              <p className="text-xs text-gray-500 mt-1">~12 SMA UMUM</p>
+              <p className="text-xs text-gray-500">
+                Berakhir pada: {soal.tanggal_kedaluwarsa}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-xl font-bold text-black">{soal.jumlah_soal}</p>
+              <span className="text-sm text-gray-500">SOAL</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const BukuSoal = () => {
   const [data, setData] = useState([]);
-
   useEffect(() => {
     const fetchData = async () => {
       const url = "http://localhost:3001/api/buku-sakti";
-
       const payload = {
         list_id_produk: [
           32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257,
@@ -70,51 +129,7 @@ const BukuSoal = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
           {data.length > 0 ? (
             data.map((kategori, index) => (
-              <div key={index} className="mb-6 w-full">
-                <h2 className="text-lg font-bold flex items-center gap-2 text-black">
-                  {kategori.icon && (
-                    <img
-                      src={kategori.icon}
-                      alt={kategori.kategori}
-                      className="w-6 h-6"
-                    />
-                  )}
-                  {kategori.kategori}
-                  <span className="text-gray-500 font-normal text-sm">
-                    {" "}
-                    Singkatan: {kategori.singkatan}
-                  </span>
-                </h2>
-                {kategori.soal.map((soal, i) => (
-                  <div
-                    key={i}
-                    className="bg-white shadow-md rounded-lg p-4 mt-2 border"
-                  >
-                    <div className="flex justify-between items-center">
-                      <div>
-                        <span className="bg-gray-200 px-2 py-1 rounded text-sm font-semibold inline-block mb-1">
-                          {soal.kode_paket}
-                        </span>
-                        <p className="font-medium text-gray-700 text-sm">
-                          {soal.deskripsi_paket}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">
-                          ~12 SMA UMUM
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          Berakhir pada: {soal.tanggal_kedaluwarsa}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-xl font-bold text-black">
-                          {soal.jumlah_soal}
-                        </p>
-                        <span className="text-sm text-gray-500">SOAL</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <CategoryCard key={index} kategori={kategori} />
             ))
           ) : (
             <p>Loading data...</p>
