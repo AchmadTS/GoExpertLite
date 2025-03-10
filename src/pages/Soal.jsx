@@ -2,6 +2,13 @@ import React, { useEffect, useState } from "react";
 import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
 import ArrowDropDownOutlinedIcon from "@mui/icons-material/ArrowDropDownOutlined";
 
+const listIdProduk = [
+  32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257, 32852,
+  33467, 33577, 33619, 33674, 33708, 33576, 102424, 102425, 102426, 102427,
+  102428, 102429, 102430, 102431, 33520, 33296, 32796, 39255, 40652, 33210,
+  42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
+];
+
 const CategoryCard = ({ kategori }) => {
   const [expanded, setExpanded] = useState(false);
   const soalToDisplay = expanded ? kategori.soal : kategori.soal.slice(0, 2);
@@ -68,13 +75,7 @@ const BukuSoal = () => {
     const fetchData = async () => {
       const url = "http://192.168.117.112:3001/api/buku-sakti";
       const payload = {
-        list_id_produk: [
-          32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257,
-          32852, 33467, 33577, 33619, 33674, 33708, 33576, 102424, 102425,
-          102426, 102427, 102428, 102429, 102430, 102431, 33520, 33296, 32796,
-          39255, 40652, 33210, 42986, 33366, 38522, 39005, 102415, 102414,
-          38734, 33468, 33295,
-        ],
+        list_id_produk: listIdProduk,
         no_register: "070120011601",
         tahun_ajaran: "2024/2025",
         id_sekolah: 0,
@@ -111,15 +112,7 @@ const BukuSoal = () => {
     const fetchMenu = async () => {
       const url =
         "https://api.ganeshaoperationexpert.com/buku-sakti/api/v1/buku-sakti/menu-buku-soal";
-      const payload = {
-        list_id_produk: [
-          32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257,
-          32852, 33467, 33577, 33619, 33674, 33708, 33576, 102424, 102425,
-          102426, 102427, 102428, 102429, 102430, 102431, 33520, 33296, 32796,
-          39255, 40652, 33210, 42986, 33366, 38522, 39005, 102415, 102414,
-          38734, 33468, 33295,
-        ],
-      };
+      const payload = { list_id_produk: listIdProduk };
 
       try {
         const response = await fetch(url, {
@@ -167,7 +160,6 @@ const BukuSoal = () => {
 
     fetchMenu();
   }, []);
-
   return (
     <div className="w-full bg-gray-100 min-h-screen flex flex-col">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
