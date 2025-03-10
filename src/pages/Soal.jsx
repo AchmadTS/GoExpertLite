@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
 import ArrowDropDownOutlinedIcon from "@mui/icons-material/ArrowDropDownOutlined";
 
@@ -78,20 +80,33 @@ const CategoryCard = ({ kategori }) => {
   );
 };
 
-const BukuSoal = () => {
+const Soal = () => {
+  const [searchParams] = useSearchParams();
+  const queryMenu = searchParams.get("menu");
+  const [selectedMenu, setSelectedMenu] = useState(queryMenu || "buku-sakti");
   const [data, setData] = useState([]);
   const [menuBuku, setMenuBuku] = useState([]);
-  const [selectedMenu, setSelectedMenu] = useState("buku-sakti");
-  useEffect(() => {
-    const fetchData = async () => {
-      const apiUrl = endpointMap[selectedMenu] || endpointMap["buku-sakti"];
-      const payload = {
-        list_id_produk: listIdProduk,
-        no_register: "070120011601",
-        tahun_ajaran: "2024/2025",
-        id_sekolah: 0,
-      };
+  const navigate = useNavigate();
 
+  useEffect(() => {
+    if (queryMenu && queryMenu !== selectedMenu) {
+      setSelectedMenu(queryMenu);
+    }
+  }, [queryMenu, selectedMenu]);
+
+  useEffect(() => {
+    console.log("Selected menu:", selectedMenu);
+    const apiUrl =
+      endpointMap[String(selectedMenu)] || endpointMap["buku-sakti"];
+    console.log("Fetching from:", apiUrl);
+    const payload = {
+      list_id_produk: listIdProduk,
+      no_register: "070120011601",
+      tahun_ajaran: "2024/2025",
+      id_sekolah: 0,
+    };
+
+    const fetchData = async () => {
       try {
         const response = await fetch(apiUrl, {
           method: "POST",
@@ -175,16 +190,22 @@ const BukuSoal = () => {
     fetchMenu();
   }, [selectedMenu]);
 
+  const handleSelectChange = (e) => {
+    const newValue = e.target.value;
+    setSelectedMenu(newValue);
+    navigate(`/dashboard/soal?menu=${newValue}`);
+  };
+
   return (
     <div className="w-full bg-gray-100 min-h-screen flex flex-col">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
         <div>
-          <span className="font-bold text-lg">Buku Soal</span>
+          <span className="font-bold text-lg">Soal</span>
         </div>
         <select
           className="bg-white text-black px-3 py-3 rounded-lg"
           value={selectedMenu}
-          onChange={(e) => setSelectedMenu(e.target.value)}
+          onChange={handleSelectChange}
         >
           {menuBuku.length > 0 ? (
             menuBuku.map((item) => (
@@ -198,13 +219,6 @@ const BukuSoal = () => {
         </select>
       </div>
       <div className="p-4 flex-1">
-        <div className="flex justify-between text-gray-600 mb-4 border-b pb-2">
-          <span className="font-semibold text-black border-b-2 border-black cursor-pointer">
-            Latihan Extra
-          </span>
-          <span className="cursor-pointer">Empati Mandiri</span>
-          <span className="cursor-pointer">Empati Wajib</span>
-        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
           {data.length > 0 ? (
             data.map((kategori, index) => (
@@ -222,4 +236,4 @@ const BukuSoal = () => {
   );
 };
 
-export default BukuSoal;
+export default Soal;

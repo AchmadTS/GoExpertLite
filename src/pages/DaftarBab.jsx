@@ -79,11 +79,11 @@ const DaftarBab = () => {
     fetchMenu();
   }, [selectedMenu]);
 
- const handleSelectChange = (e) => {
-   const newValue = e.target.value;
-   setSelectedMenu(newValue);
-   navigate(`/dashboard/soal?menu=${newValue}`);
- };
+  const handleSelectChange = (e) => {
+    const newValue = e.target.value;
+    setSelectedMenu(newValue);
+    navigate(`/dashboard/soal?menu=${newValue}`);
+  };
 
   return (
     <div className="w-full bg-gray-100 min-h-screen flex flex-col">
