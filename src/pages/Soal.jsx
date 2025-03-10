@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
-import ArrowDropDownCircle from "@mui/icons-material/ArrowDropDownCircle";
+import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
+import ArrowDropDownOutlinedIcon from "@mui/icons-material/ArrowDropDownOutlined";
 
 const CategoryCard = ({ kategori }) => {
   const [expanded, setExpanded] = useState(false);
@@ -8,7 +8,10 @@ const CategoryCard = ({ kategori }) => {
 
   return (
     <div className="mb-6 w-full">
-      <div className="flex items-center">
+      <div
+        className="flex items-center cursor-pointer"
+        onClick={() => setExpanded(!expanded)}
+      >
         {kategori.icon && (
           <img
             src={kategori.icon}
@@ -21,17 +24,13 @@ const CategoryCard = ({ kategori }) => {
           Singkatan: {kategori.singkatan}
         </span>
         {kategori.soal.length > 2 && (
-          <button
-            className="ml-auto flex items-center text-blue-600"
-            onClick={() => setExpanded(!expanded)}
-          >
+          <div className="ml-auto flex items-center">
             {expanded ? (
-              <ArrowDropDownCircle className="transition-transform duration-200 rotate-180 text-red-600" />
+              <ArrowDropDownCircleIcon className="transition-transform duration-200 rotate-180 text-red-600" />
             ) : (
-              <ArrowDropDownOutlined className="transition-transform duration-200 text-black" />
+              <ArrowDropDownOutlinedIcon className="transition-transform duration-200 text-black" />
             )}
-            <span className="ml-1 text-sm">{expanded ? "" : ""}</span>
-          </button>
+          </div>
         )}
       </div>
       {soalToDisplay.map((soal, i) => (
