@@ -109,7 +109,7 @@ const BukuSoal = () => {
   }, []);
 
   return (
-    <div className="w-full bg-gray-100 min-h-screen">
+    <div className="w-full bg-gray-100 min-h-screen flex flex-col">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
         <div>
           <span className="font-bold text-lg">Buku Soal</span>
@@ -118,7 +118,7 @@ const BukuSoal = () => {
           <option>Buku Sakti</option>
         </select>
       </div>
-      <div className="p-4">
+      <div className="p-4 flex-1">
         <div className="flex justify-between text-gray-600 mb-4 border-b pb-2">
           <span className="font-semibold text-black border-b-2 border-black cursor-pointer">
             Latihan Extra
@@ -136,6 +136,11 @@ const BukuSoal = () => {
           )}
         </div>
       </div>
+      <footer className="w-full py-4 bg-gray-200 text-center text-sm text-gray-700">
+        Developed By {" "}
+        <a href="https://github.com/Achmadts/">Achmad Tirto Sudiro</a> &copy;
+        2025
+      </footer>
     </div>
   );
 };
