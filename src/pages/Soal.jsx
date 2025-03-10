@@ -9,6 +9,16 @@ const listIdProduk = [
   42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
 ];
 
+const endpointMap = {
+  "buku-sakti": "http://192.168.117.112:3001/api/buku-sakti",
+  76: "http://192.168.117.112:3001/api/buku-sakti",
+  78: "http://192.168.117.112:3001/api/soal-koding",
+  82: "http://192.168.117.112:3001/api/soal-referensi",
+  16: "http://192.168.117.112:3001/api/soal-kuis",
+  77: "http://192.168.117.112:3001/api/paket-intensif",
+  80: "http://192.168.117.112:3001/api/soal-racing",
+};
+
 const CategoryCard = ({ kategori }) => {
   const [expanded, setExpanded] = useState(false);
   const soalToDisplay = expanded ? kategori.soal : kategori.soal.slice(0, 2);
@@ -50,7 +60,7 @@ const CategoryCard = ({ kategori }) => {
                 {soal.kode_paket}
               </span>
               <p className="font-medium text-gray-700 text-sm">
-                {soal.deskripsi_paket}
+                {soal.deskripsi_bundel}
               </p>
               <p className="text-xs text-gray-500 mt-1">~12 SMA UMUM</p>
               <p className="text-xs text-gray-500">
@@ -71,9 +81,10 @@ const CategoryCard = ({ kategori }) => {
 const BukuSoal = () => {
   const [data, setData] = useState([]);
   const [menuBuku, setMenuBuku] = useState([]);
+  const [selectedMenu, setSelectedMenu] = useState("buku-sakti");
   useEffect(() => {
     const fetchData = async () => {
-      const url = "http://192.168.117.112:3001/api/buku-sakti";
+      const apiUrl = endpointMap[selectedMenu] || endpointMap["buku-sakti"];
       const payload = {
         list_id_produk: listIdProduk,
         no_register: "070120011601",
@@ -82,7 +93,7 @@ const BukuSoal = () => {
       };
 
       try {
-        const response = await fetch(url, {
+        const response = await fetch(apiUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -106,7 +117,7 @@ const BukuSoal = () => {
     };
 
     fetchData();
-  }, []);
+  }, [selectedMenu]);
 
   useEffect(() => {
     const fetchMenu = async () => {
@@ -127,11 +138,11 @@ const BukuSoal = () => {
         if (result.data) {
           const combinedMenu = [
             ...result.data.other_products.map((item) => ({
-              id: item.id_jenis,
+              id: item.id_jenis.toString(),
               nama: item.label,
             })),
             ...result.data.buku_sakti.map((item) => ({
-              id: item.id_jenis,
+              id: item.id_jenis.toString(),
               nama: item.label,
             })),
           ];
@@ -152,6 +163,9 @@ const BukuSoal = () => {
           }, []);
 
           setMenuBuku(transformedMenu);
+          if (!selectedMenu && transformedMenu.length > 0) {
+            setSelectedMenu(transformedMenu[0].id);
+          }
         }
       } catch (error) {
         console.error("Error fetching menu buku:", error);
@@ -159,14 +173,19 @@ const BukuSoal = () => {
     };
 
     fetchMenu();
-  }, []);
+  }, [selectedMenu]);
+
   return (
     <div className="w-full bg-gray-100 min-h-screen flex flex-col">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
         <div>
           <span className="font-bold text-lg">Buku Soal</span>
         </div>
-        <select className="bg-white text-black px-3 py-3 rounded-lg">
+        <select
+          className="bg-white text-black px-3 py-3 rounded-lg"
+          value={selectedMenu}
+          onChange={(e) => setSelectedMenu(e.target.value)}
+        >
           {menuBuku.length > 0 ? (
             menuBuku.map((item) => (
               <option key={item.id} value={item.id}>
@@ -197,7 +216,7 @@ const BukuSoal = () => {
         </div>
       </div>
       <footer className="w-full py-4 bg-gray-200 text-center text-sm text-gray-700">
-        Developed By Achmad Tirto Sudiro c 2025
+        Developed By Achmad Tirto Sudiro &copy; 2025
       </footer>
     </div>
   );
