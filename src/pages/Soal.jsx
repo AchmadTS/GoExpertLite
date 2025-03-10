@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
+import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
+import ArrowDropDownCircle from "@mui/icons-material/ArrowDropDownCircle";
 
 const CategoryCard = ({ kategori }) => {
   const [expanded, setExpanded] = useState(false);
@@ -24,14 +25,12 @@ const CategoryCard = ({ kategori }) => {
             className="ml-auto flex items-center text-blue-600"
             onClick={() => setExpanded(!expanded)}
           >
-            <ArrowDropDownCircleIcon
-              className={`transition-transform duration-200 text-red-600 ${
-                expanded ? "rotate-180" : ""
-              }`}
-            />
-            <span className="ml-1 text-sm">
-              {expanded ? "" : ""}
-            </span>
+            {expanded ? (
+              <ArrowDropDownCircle className="transition-transform duration-200 rotate-180 text-red-600" />
+            ) : (
+              <ArrowDropDownOutlined className="transition-transform duration-200 text-black" />
+            )}
+            <span className="ml-1 text-sm">{expanded ? "" : ""}</span>
           </button>
         )}
       </div>
@@ -65,7 +64,7 @@ const BukuSoal = () => {
   const [data, setData] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
-      const url = "http://localhost:3001/api/buku-sakti";
+      const url = "http://192.168.117.112:3001/api/buku-sakti";
       const payload = {
         list_id_produk: [
           32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257,
