@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 // import "react-toastify/dist/ReactToastify.css";
 
 import Soal from "./pages/Soal";
+import DaftarBab from "./pages/DaftarBab";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           element={
             <Routes>
               <Route path="soal" element={<Soal />} />
+              <Route path="daftarBab" element={<DaftarBab />} />
             </Routes>
           }
         />
