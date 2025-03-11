@@ -213,51 +213,121 @@ const SubBab = () => {
           </div>
         )}
         <div className="bg-white p-6 rounded-2xl shadow mt-4">
+          {currentSoal.wacana && (
+            <div className="mb-4">
+              <p
+                className="text-gray-800 text-base"
+                dangerouslySetInnerHTML={{ __html: currentSoal.wacana }}
+              />
+            </div>
+          )}
+
           {currentSoal.soal ? (
             <p
-              className="text-gray-800 text-base"
+              className="text-gray-800 text-base mt-4"
               dangerouslySetInnerHTML={{ __html: currentSoal.soal }}
             />
           ) : (
             <p className="text-gray-500 text-center">Soal tidak tersedia</p>
           )}
-        </div>
-        <div className="mt-4">
-          {currentSoal?.opsi?.opsi && Array.isArray(currentSoal.opsi.opsi) ? (
-            currentSoal.opsi.opsi.map((option, index) => {
-              const key = Object.keys(option)[0];
-              const value = option[key];
 
-              return (
-                <div
-                  key={index}
-                  className={`flex items-center md:p-5 justify-between text-center p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
-                    selectedAnswer === key
-                      ? value.bobot > 0
-                        ? "bg-red-500 text-white"
-                        : "bg-gray-400 text-white"
-                      : "bg-white"
-                  }`}
-                  onClick={() => setSelectedAnswer(key)}
-                >
-                  <span
-                    className="text-base"
-                    dangerouslySetInnerHTML={{ __html: value.text }}
-                  />
-                  {selectedAnswer === key &&
-                    (value.bobot > 0 ? (
-                      <CheckCircleOutlineOutlined
-                        className="text-green-300"
-                        size={24}
-                      />
-                    ) : (
-                      <DangerousOutlined className="text-white" size={24} />
+          {currentSoal.tipe_soal === "PBT" && currentSoal.opsi && (
+            <div className="overflow-x-auto mt-6">
+              <table className="w-full border-collapse border border-gray-300">
+                <thead>
+                  <tr className="bg-red-600 text-white">
+                    {currentSoal.opsi.kolom.map((kolom, index) => (
+                      <th
+                        key={index}
+                        className="border border-gray-300 px-4 py-2"
+                      >
+                        {kolom.judul}
+                      </th>
                     ))}
-                </div>
-              );
-            })
-          ) : (
-            <p className="text-gray-500 text-center">Tidak ada opsi tersedia</p>
+                  </tr>
+                </thead>
+                <tbody>
+                  {currentSoal.opsi.opsi.map((item, index) => {
+                    const key = Object.keys(item)[0];
+                    return (
+                      <tr key={index} className="text-center">
+                        <td
+                          className="border border-gray-300 px-4 py-2 text-left"
+                          dangerouslySetInnerHTML={{ __html: item[key].text }}
+                        />
+                        {item[key].jawaban.map((jawaban, idx) => (
+                          <td
+                            key={idx}
+                            className="border border-gray-300 px-4 py-2 text-center"
+                          >
+                            <input
+                              type="radio"
+                              name={`jawaban_${index}`}
+                              value={jawaban.urut}
+                              checked={jawaban.jawaban}
+                              disabled
+                              className="hidden peer"
+                            />
+
+                            <div className="flex justify-center items-center">
+                              <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500">
+                                {jawaban.jawaban && (
+                                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {currentSoal.tipe_soal !== "PBT" && (
+            <div className="mt-4">
+              {currentSoal?.opsi?.opsi &&
+              Array.isArray(currentSoal.opsi.opsi) ? (
+                currentSoal.opsi.opsi.map((option, index) => {
+                  const key = Object.keys(option)[0];
+                  const value = option[key];
+
+                  return (
+                    <div
+                      key={index}
+                      className={`flex items-center md:p-5 justify-between text-center p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
+                        selectedAnswer === key
+                          ? value.bobot > 0
+                            ? "bg-red-500 text-white"
+                            : "bg-gray-400 text-white"
+                          : "bg-white"
+                      }`}
+                      onClick={() => setSelectedAnswer(key)}
+                    >
+                      <span
+                        className="text-base"
+                        dangerouslySetInnerHTML={{ __html: value.text }}
+                      />
+                      {selectedAnswer === key &&
+                        (value.bobot > 0 ? (
+                          <CheckCircleOutlineOutlined
+                            className="text-green-300"
+                            size={24}
+                          />
+                        ) : (
+                          <DangerousOutlined className="text-white" size={24} />
+                        ))}
+                    </div>
+                  );
+                })
+              ) : (
+                <p className="text-gray-500 text-center">
+                  Tidak ada opsi tersedia
+                </p>
+              )}
+            </div>
           )}
         </div>
         <div className="mb-15">
