@@ -5,6 +5,8 @@ import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOu
 import DangerousOutlined from "@mui/icons-material/DangerousOutlined";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
+import ChevronLeftOutlined from "@mui/icons-material/ChevronLeftOutlined";
+import NavigateNextOutlined from "@mui/icons-material/NavigateNextOutlined";
 
 const SubBab = () => {
   const { id_bundel, kode_bab } = useParams();
@@ -83,7 +85,7 @@ const SubBab = () => {
             />
           ))}
         </div>
-        <div className="bg-white p-4 rounded-2xl shadow-md mt-4">
+        <div className="bg-white p-4 rounded-2xl shadow-md mt-4 max-h-[70vh] overflow-y-auto scrollbar-hidden">
           <div className="grid grid-cols-5 gap-3">
             {Array.isArray(subBabData) && subBabData.length > 0 ? (
               subBabData.map((soal, index) => (
@@ -107,7 +109,7 @@ const SubBab = () => {
           </div>
         </div>
       </div>
-      <div className="w-full md:w-3/4 p-6">
+      <div className="w-full md:w-3/4 p-6 max-h-screen overflow-auto scrollbar-hide">
         {subBabData.length > 0 ? (
           <div className="bg-red-600 text-white px-4 py-6 flex flex-col items-center rounded-xl shadow-md w-full">
             <div className="flex items-center justify-between w-full px-2">
@@ -222,9 +224,17 @@ const SubBab = () => {
             <p className="text-gray-500 text-center">Tidak ada opsi tersedia</p>
           )}
         </div>
-        <button className="bg-red-500 text-white px-4 py-2 rounded-2xl mt-6 w-full shadow-md">
-          Tampilkan solusi
-        </button>
+        <div className="mb-15">
+          <div className="fixed bottom-0 left-0 md:left-1/2 md:mx-1.5 transform md:-translate-x-1/3 w-full md:w-[72%] bg-white shadow-md rounded-t-2xl py-3 flex items-center justify-center gap-4 px-4">
+            <ChevronLeftOutlined className="w-16 h-16 text-red-500 cursor-pointer" />
+            <NavigateNextOutlined className="w-16 h-16 text-red-500 cursor-pointer" />
+          </div>
+          <div className="flex justify-center md:mt-[1.5%]">
+            <button className="bg-red-500 text-white px-6 py-3 mt-5 rounded-2xl shadow-md text-center w-full max-w-xs">
+              Tampilkan Solusi
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
