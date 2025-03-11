@@ -114,7 +114,7 @@ const SubBab = () => {
               <div className="flex items-center gap-2">
                 <ArrowBackIosOutlinedIcon
                   className="w-5 h-5 cursor-pointer"
-                  onClick={() => navigate("/dashboard/daftarBab/114557")}
+                  onClick={() => navigate(`/dashboard/daftarBab/${id_bundel}`)}
                 />
                 <h2 className="font-bold text-md">
                   {subBabData[0]?.nama_kelompok_ujian || "Tidak ada data"}
@@ -193,7 +193,7 @@ const SubBab = () => {
               return (
                 <div
                   key={index}
-                  className={`flex items-center justify-between p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
+                  className={`flex items-center justify-between text-center p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
                     selectedAnswer === key
                       ? value.bobot > 0
                         ? "bg-red-500 text-white"
