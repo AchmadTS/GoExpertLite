@@ -3,11 +3,19 @@ import { useParams, useNavigate } from "react-router-dom";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
 
+const listIdProduk = [
+  32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257, 32852,
+  33467, 33577, 33619, 33674, 33708, 33576, 102424, 102425, 102426, 102427,
+  102428, 102429, 102430, 102431, 33520, 33296, 32796, 39255, 40652, 33210,
+  42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
+];
+
 const DaftarBab = () => {
   const { id_bundel } = useParams();
   const navigate = useNavigate();
   const [babData, setBabData] = useState([]);
-
+  const [menuBuku, setMenuBuku] = useState([]);
+  const [selectedMenu, setSelectedMenu] = useState("buku-sakti");
   useEffect(() => {
     if (!id_bundel) return;
     const fetchBabData = async () => {
@@ -33,16 +41,92 @@ const DaftarBab = () => {
     fetchBabData();
   }, [id_bundel]);
 
+  useEffect(() => {
+    const fetchMenu = async () => {
+      const url =
+        "https://api.ganeshaoperationexpert.com/buku-sakti/api/v1/buku-sakti/menu-buku-soal";
+      const payload = { list_id_produk: listIdProduk };
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (result.data) {
+          const combinedMenu = [
+            ...result.data.other_products.map((item) => ({
+              id: item.id_jenis.toString(),
+              nama: item.label,
+            })),
+            ...result.data.buku_sakti.map((item) => ({
+              id: item.id_jenis.toString(),
+              nama: item.label,
+            })),
+          ];
+          const transformedMenu = combinedMenu.reduce((acc, item) => {
+            if (
+              ["Empati Wajib", "Empati Mandiri", "Latihan Extra"].includes(
+                item.nama
+              )
+            ) {
+              if (!acc.find((opt) => opt.nama === "Buku Sakti")) {
+                acc.push({ id: "buku-sakti", nama: "Buku Sakti" });
+              }
+            } else {
+              acc.push(item);
+            }
+            return acc;
+          }, []);
+          setMenuBuku(transformedMenu);
+          if (!selectedMenu && transformedMenu.length > 0) {
+            setSelectedMenu(transformedMenu[0].id);
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching menu buku:", error);
+      }
+    };
+
+    fetchMenu();
+  }, [selectedMenu]);
+
+  const handleSelectChange = (e) => {
+    const newValue = e.target.value;
+    setSelectedMenu(newValue);
+    navigate(`/dashboard/soal?menu=${newValue}`);
+    window.location.reload();
+  };
+
   return (
-    <div className="w-full bg-gray-100 min-h-screen flex flex-col select-none">
+    <div className="w-full bg-gray-100 min-h-screen flex flex-col">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ArrowBackIosOutlinedIcon
             className="cursor-pointer"
             onClick={() => navigate("/dashboard/soal?menu=buku-sakti")}
           />
-          <span className="font-bold text-lg">Daftar Bab</span>
+          <span className="font-bold text-lg">Buku Soal</span>
         </div>
+        <select
+          className="bg-white text-black px-3 py-3 rounded-lg"
+          value={selectedMenu}
+          onChange={handleSelectChange}
+        >
+          {menuBuku.length > 0 ? (
+            menuBuku.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.nama}
+              </option>
+            ))
+          ) : (
+            <option>Loading...</option>
+          )}
+        </select>
       </div>
       <div className="p-4 flex-1">
         {babData.length > 0 ? (
