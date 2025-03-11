@@ -161,7 +161,12 @@ const DaftarBab = () => {
                     {item.info.map((subItem, subIndex) => (
                       <div
                         key={subIndex}
-                        className="border-b py-2 flex justify-between items-center"
+                        className="border-b py-2 flex justify-between items-center cursor-pointer hover:bg-gray-200 transition"
+                        onClick={() =>
+                          navigate(
+                            `/dashboard/subBab/${subItem.id_bundel}/${subItem.kode_bab}`
+                          )
+                        }
                       >
                         <p className="text-sm">
                           ({subItem.kode_bab}) ~ {subItem.nama_bab}
