@@ -20,3 +20,8 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+a[href*="froala.com"],
+p[data-f-id="pbf"] {
+  display: none !important;
+}
