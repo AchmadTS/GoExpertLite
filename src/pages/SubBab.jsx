@@ -65,6 +65,18 @@ const SubBab = () => {
     return <p className="text-center mt-10">Tidak ada data tersedia.</p>;
   }
 
+  const prevSoal = () => {
+    if (selectedSoalIndex > 0) {
+      setSelectedSoalIndex((prevIndex) => prevIndex - 1);
+    }
+  };
+
+  const nextSoal = () => {
+    if (selectedSoalIndex < subBabData.length - 1) {
+      setSelectedSoalIndex((prevIndex) => prevIndex + 1);
+    }
+  };
+
   return (
     <div className="w-full min-h-screen bg-gray-100 flex select-none relative">
       <div className="w-1/4 bg-red-600 text-white p-5 hidden md:block">
@@ -195,7 +207,7 @@ const SubBab = () => {
               return (
                 <div
                   key={index}
-                  className={`flex items-center justify-between text-center p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
+                  className={`flex items-center md:p-5 justify-between text-center p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
                     selectedAnswer === key
                       ? value.bobot > 0
                         ? "bg-red-500 text-white"
@@ -226,8 +238,14 @@ const SubBab = () => {
         </div>
         <div className="mb-15">
           <div className="fixed bottom-0 left-0 md:left-1/2 md:mx-1.5 transform md:-translate-x-1/3 w-full md:w-[72%] bg-white shadow-md rounded-t-2xl py-3 flex items-center justify-center gap-4 px-4">
-            <ChevronLeftOutlined className="w-16 h-16 text-red-500 cursor-pointer" />
-            <NavigateNextOutlined className="w-16 h-16 text-red-500 cursor-pointer" />
+            <ChevronLeftOutlined
+              className="w-16 h-16 text-red-500 cursor-pointer"
+              onClick={prevSoal}
+            />
+            <NavigateNextOutlined
+              className="w-16 h-16 text-red-500 cursor-pointer"
+              onClick={nextSoal}
+            />
           </div>
           <div className="flex justify-center md:mt-[1.5%]">
             <button className="bg-red-500 text-white px-6 py-3 mt-5 rounded-2xl shadow-md text-center w-full max-w-xs">
