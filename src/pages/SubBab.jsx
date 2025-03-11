@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import StarPurple500Outlined from "@mui/icons-material/StarPurple500Outlined";
 import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
@@ -11,6 +11,7 @@ import NavigateNextOutlined from "@mui/icons-material/NavigateNextOutlined";
 const SubBab = () => {
   const { id_bundel, kode_bab } = useParams();
   const navigate = useNavigate();
+  const numberListRef = useRef(null);
   const [subBabData, setSubBabData] = useState([]);
   const [selectedSoalIndex, setSelectedSoalIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -56,6 +57,25 @@ const SubBab = () => {
 
     fetchData();
   }, [id_bundel, kode_bab]);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (
+        numberListRef.current &&
+        !numberListRef.current.contains(event.target)
+      ) {
+        setShowNumberList(false);
+      }
+    }
+
+    if (showNumberList) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showNumberList]);
 
   if (loading) {
     return <p className="text-center mt-10">Memuat soal...</p>;
@@ -139,7 +159,7 @@ const SubBab = () => {
                 onClick={() => setShowNumberList(!showNumberList)}
               >
                 <span className="text-sm font-semibold">
-                  No {subBabData[0]?.nomor_soal || 0}/
+                  No {subBabData[selectedSoalIndex]?.nomor_soal || 0}/
                   {subBabData.length > 0
                     ? subBabData[subBabData.length - 1].nomor_soal
                     : 0}
@@ -164,7 +184,11 @@ const SubBab = () => {
           <p className="text-center text-gray-500">Memuat data...</p>
         )}
         {showNumberList && (
-          <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white shadow-lg rounded-xl p-4 w-80 z-50 md:hidden">
+          <div
+            ref={numberListRef}
+            className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white shadow-lg rounded-xl p-4 w-80 z-50 md:hidden 
+                  max-h-[27vh] overflow-y-auto scrollbar-hide"
+          >
             <div className="grid grid-cols-6 gap-2">
               {Array.isArray(subBabData) && subBabData.length > 0 ? (
                 subBabData.map((soal, index) => (
