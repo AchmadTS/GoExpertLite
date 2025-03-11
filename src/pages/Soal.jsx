@@ -103,10 +103,8 @@ const Soal = () => {
   }, [queryMenu, selectedMenu]);
 
   useEffect(() => {
-    console.log("Selected menu:", selectedMenu);
     const apiUrl =
       endpointMap[String(selectedMenu)] || endpointMap["buku-sakti"];
-    console.log("Fetching from:", apiUrl);
     const payload = {
       list_id_produk: listIdProduk,
       no_register: "070120011601",
@@ -203,7 +201,7 @@ const Soal = () => {
   };
 
   return (
-    <div className="w-full bg-gray-100 min-h-screen flex flex-col">
+    <div className="w-full bg-gray-100 min-h-screen flex flex-col select-none">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
         <div>
           <span className="font-bold text-lg">Soal</span>
