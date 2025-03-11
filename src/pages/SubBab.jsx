@@ -38,7 +38,7 @@ const SubBab = () => {
         }
 
         const data = await response.json();
-        console.log("Data dari API:", data);
+        // console.log("Data dari API:", data);
 
         if (Array.isArray(data.data) && data.data.length > 0) {
           setSubBabData(data.data);
@@ -125,7 +125,10 @@ const SubBab = () => {
                 onClick={() => setShowNumberList(!showNumberList)}
               >
                 <span className="text-sm font-semibold">
-                  No {subBabData[0]?.nomor_soal || 0}/50
+                  No {subBabData[0]?.nomor_soal || 0}/
+                  {subBabData.length > 0
+                    ? subBabData[subBabData.length - 1].nomor_soal
+                    : 0}
                 </span>
                 <ArrowDropDownOutlined className="w-6 h-6" />
               </div>
@@ -135,7 +138,7 @@ const SubBab = () => {
                 <StarPurple500Outlined
                   key={i}
                   className={`w-6 h-6 ${
-                    i < (subBabData[0]?.tingkat_kesulitan || 0)
+                    i < (subBabData[selectedSoalIndex]?.tingkat_kesulitan || 0)
                       ? "text-amber-300"
                       : "text-white"
                   }`}
@@ -149,18 +152,25 @@ const SubBab = () => {
         {showNumberList && (
           <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white shadow-lg rounded-xl p-4 w-80 z-50 md:hidden">
             <div className="grid grid-cols-6 gap-2">
-              {[...Array(50)].map((_, i) => (
-                <button
-                  key={i}
-                  className={`w-10 h-10 flex items-center justify-center rounded-full border ${
-                    i + 1 === subBabData.nomor_soal
-                      ? "bg-gray-800 text-white"
-                      : "bg-white text-black"
-                  }`}
-                >
-                  {i + 1}
-                </button>
-              ))}
+              {Array.isArray(subBabData) && subBabData.length > 0 ? (
+                subBabData.map((soal, index) => (
+                  <button
+                    key={soal.id_soal}
+                    className={`w-10 h-10 flex items-center justify-center rounded-full border ${
+                      index === selectedSoalIndex
+                        ? "bg-gray-800 text-white"
+                        : "bg-white text-black"
+                    }`}
+                    onClick={() => setSelectedSoalIndex(index)}
+                  >
+                    {soal.nomor_soal}
+                  </button>
+                ))
+              ) : (
+                <p className="text-center text-gray-500">
+                  Tidak ada soal tersedia
+                </p>
+              )}
             </div>
           </div>
         )}
