@@ -1,0 +1,223 @@
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import StarPurple500Outlined from "@mui/icons-material/StarPurple500Outlined";
+import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
+import DangerousOutlined from "@mui/icons-material/DangerousOutlined";
+import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
+import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
+
+const SubBab = () => {
+  const { id_bundel, kode_bab } = useParams();
+  const navigate = useNavigate();
+  const [subBabData, setSubBabData] = useState([]);
+  const [selectedSoalIndex, setSelectedSoalIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const currentSoal = subBabData[selectedSoalIndex] || {};
+  const [showNumberList, setShowNumberList] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        if (!id_bundel || !kode_bab) {
+          throw new Error("ID Bundel atau Kode Bab tidak ditemukan");
+        }
+
+        const response = await fetch(
+          `https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/${id_bundel}/${kode_bab}`,
+          {
+            method: "GET",
+            headers: {
+              "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
+            },
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data dari API");
+        }
+
+        const data = await response.json();
+        console.log("Data dari API:", data);
+
+        if (Array.isArray(data.data) && data.data.length > 0) {
+          setSubBabData(data.data);
+        } else {
+          setSubBabData([]);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [id_bundel, kode_bab]);
+
+  if (loading) {
+    return <p className="text-center mt-10">Memuat soal...</p>;
+  }
+
+  if (!subBabData) {
+    return <p className="text-center mt-10">Tidak ada data tersedia.</p>;
+  }
+
+  return (
+    <div className="w-full min-h-screen bg-gray-100 flex select-none relative">
+      <div className="w-1/4 bg-red-600 text-white p-5 hidden md:block">
+        <h3 className="font-bold text-lg">Mata Uji Saat Ini</h3>
+        <p className="text-sm">
+          {subBabData?.[selectedSoalIndex]?.nama_kelompok_ujian ||
+            "Nama kelompok tidak tersedia"}
+        </p>
+        <div className="flex justify-center my-2">
+          {[...Array(5)].map((_, i) => (
+            <StarPurple500Outlined
+              key={i}
+              className={`w-12 h-12 ${
+                i < (subBabData?.[selectedSoalIndex]?.tingkat_kesulitan || 0)
+                  ? "text-yellow-400"
+                  : "text-gray-300"
+              }`}
+            />
+          ))}
+        </div>
+        <div className="bg-white p-4 rounded-2xl shadow-md mt-4">
+          <div className="grid grid-cols-5 gap-3">
+            {Array.isArray(subBabData) && subBabData.length > 0 ? (
+              subBabData.map((soal, index) => (
+                <div
+                  key={soal.id_soal}
+                  className={`w-14 h-14 flex items-center justify-center rounded-full cursor-pointer border text-lg font-semibold ${
+                    index === selectedSoalIndex
+                      ? "bg-white text-red-600 border-red-600"
+                      : "text-black border-gray-300"
+                  }`}
+                  onClick={() => setSelectedSoalIndex(index)}
+                >
+                  {soal.nomor_soal}
+                </div>
+              ))
+            ) : (
+              <p className="text-center text-gray-500">
+                Tidak ada soal tersedia
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="w-full md:w-3/4 p-6">
+        {subBabData.length > 0 ? (
+          <div className="bg-red-600 text-white px-4 py-6 flex flex-col items-center rounded-xl shadow-md w-full">
+            <div className="flex items-center justify-between w-full px-2">
+              <div className="flex items-center gap-2">
+                <ArrowBackIosOutlinedIcon
+                  className="w-5 h-5 cursor-pointer"
+                  onClick={() => navigate("/dashboard/daftarBab/114557")}
+                />
+                <h2 className="font-bold text-md">
+                  {subBabData[0]?.nama_kelompok_ujian || "Tidak ada data"}
+                </h2>
+              </div>
+              <div
+                className="flex items-center gap-2 cursor-pointer md:hidden"
+                onClick={() => setShowNumberList(!showNumberList)}
+              >
+                <span className="text-sm font-semibold">
+                  No {subBabData[0]?.nomor_soal || 0}/50
+                </span>
+                <ArrowDropDownOutlined className="w-6 h-6" />
+              </div>
+            </div>
+            <div className="flex mt-2 md:hidden">
+              {[...Array(5)].map((_, i) => (
+                <StarPurple500Outlined
+                  key={i}
+                  className={`w-6 h-6 ${
+                    i < (subBabData[0]?.tingkat_kesulitan || 0)
+                      ? "text-amber-300"
+                      : "text-white"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="text-center text-gray-500">Memuat data...</p>
+        )}
+        {showNumberList && (
+          <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white shadow-lg rounded-xl p-4 w-80 z-50 md:hidden">
+            <div className="grid grid-cols-6 gap-2">
+              {[...Array(50)].map((_, i) => (
+                <button
+                  key={i}
+                  className={`w-10 h-10 flex items-center justify-center rounded-full border ${
+                    i + 1 === subBabData.nomor_soal
+                      ? "bg-gray-800 text-white"
+                      : "bg-white text-black"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="bg-white p-6 rounded-2xl shadow mt-4">
+          {currentSoal.soal ? (
+            <p
+              className="text-gray-800 text-base"
+              dangerouslySetInnerHTML={{ __html: currentSoal.soal }}
+            />
+          ) : (
+            <p className="text-gray-500 text-center">Soal tidak tersedia</p>
+          )}
+        </div>
+        <div className="mt-4">
+          {currentSoal?.opsi?.opsi && Array.isArray(currentSoal.opsi.opsi) ? (
+            currentSoal.opsi.opsi.map((option, index) => {
+              const key = Object.keys(option)[0];
+              const value = option[key];
+
+              return (
+                <div
+                  key={index}
+                  className={`flex items-center justify-between p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
+                    selectedAnswer === key
+                      ? value.bobot > 0
+                        ? "bg-red-500 text-white"
+                        : "bg-gray-400 text-white"
+                      : "bg-white"
+                  }`}
+                  onClick={() => setSelectedAnswer(key)}
+                >
+                  <span
+                    className="text-base"
+                    dangerouslySetInnerHTML={{ __html: value.text }}
+                  />
+                  {selectedAnswer === key &&
+                    (value.bobot > 0 ? (
+                      <CheckCircleOutlineOutlined
+                        className="text-green-300"
+                        size={24}
+                      />
+                    ) : (
+                      <DangerousOutlined className="text-white" size={24} />
+                    ))}
+                </div>
+              );
+            })
+          ) : (
+            <p className="text-gray-500 text-center">Tidak ada opsi tersedia</p>
+          )}
+        </div>
+        <button className="bg-red-500 text-white px-4 py-2 rounded-2xl mt-6 w-full shadow-md">
+          Tampilkan solusi
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default SubBab;

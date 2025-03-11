@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
-import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
+import ArrowDropDownCircle from "@mui/icons-material/ArrowDropDownCircle";
 import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
 
 const listIdProduk = [
@@ -150,7 +150,7 @@ const DaftarBab = () => {
                     </p>
                   </div>
                   {expandedBab === item.bab_utama ? (
-                    <ArrowDropDownCircleIcon className="text-red-600 transform rotate-180" />
+                    <ArrowDropDownCircle className="text-red-600 transform rotate-180" />
                   ) : (
                     <ArrowDropDownOutlined className="text-black transform" />
                   )}
