@@ -15,7 +15,7 @@ function App() {
           element={
             <Routes>
               <Route path="soal" element={<Soal />} />
-              <Route path="daftarBab" element={<DaftarBab />} />
+              <Route path="daftarBab/:id" element={<DaftarBab />} />
             </Routes>
           }
         />
