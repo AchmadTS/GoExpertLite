@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
+import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
 
 const listIdProduk = [
   32708, 40268, 32853, 32933, 33069, 33805, 33070, 33695, 32777, 33257, 32852,
@@ -14,8 +15,10 @@ const DaftarBab = () => {
   const { id_bundel } = useParams();
   const navigate = useNavigate();
   const [babData, setBabData] = useState([]);
+  const [expandedBab, setExpandedBab] = useState(null);
   const [menuBuku, setMenuBuku] = useState([]);
   const [selectedMenu, setSelectedMenu] = useState("buku-sakti");
+
   useEffect(() => {
     if (!id_bundel) return;
     const fetchBabData = async () => {
@@ -29,7 +32,6 @@ const DaftarBab = () => {
           },
         });
         const result = await response.json();
-        console.log("Fetched bab data:", result);
         if (result.data) {
           setBabData(result.data);
         }
@@ -40,6 +42,10 @@ const DaftarBab = () => {
 
     fetchBabData();
   }, [id_bundel]);
+
+  const toggleBab = (babUtama) => {
+    setExpandedBab(expandedBab === babUtama ? null : babUtama);
+  };
 
   useEffect(() => {
     const fetchMenu = async () => {
@@ -103,7 +109,7 @@ const DaftarBab = () => {
   };
 
   return (
-    <div className="w-full bg-gray-100 min-h-screen flex flex-col">
+    <div className="w-full bg-gray-100 min-h-screen flex flex-col select-none">
       <div className="w-full bg-red-600 text-white px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ArrowBackIosOutlinedIcon
@@ -132,20 +138,44 @@ const DaftarBab = () => {
         {babData.length > 0 ? (
           <div className="grid grid-cols-1 gap-2 w-full">
             {babData.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white px-4 py-3 shadow rounded flex justify-between items-center cursor-pointer"
-                onClick={() => {
-                  console.log(`Clicked bab utama: ${item.bab_utama}`);
-                }}
-              >
-                <div>
-                  <p className="font-semibold">{item.bab_utama}</p>
-                  <p className="text-sm text-gray-600">
-                    Jumlah Bab dan Sub-Bab: {item.info?.length || 0}
-                  </p>
+              <div key={index} className="bg-white shadow rounded">
+                <div
+                  className="px-4 py-3 flex justify-between items-center cursor-pointer"
+                  onClick={() => toggleBab(item.bab_utama)}
+                >
+                  <div>
+                    <p className="font-semibold">{item.bab_utama}</p>
+                    <p className="text-sm text-gray-600">
+                      Jumlah Bab dan Sub-Bab: {item.info?.length || 0}
+                    </p>
+                  </div>
+                  {expandedBab === item.bab_utama ? (
+                    <ArrowDropDownCircleIcon className="text-red-600 transform rotate-180" />
+                  ) : (
+                    <ArrowDropDownOutlined className="text-black transform" />
+                  )}
                 </div>
-                <ArrowDropDownCircleIcon className="text-gray-400" />
+
+                {expandedBab === item.bab_utama && (
+                  <div className="bg-gray-50 p-3">
+                    {item.info.map((subItem, subIndex) => (
+                      <div
+                        key={subIndex}
+                        className="border-b py-2 flex justify-between items-center"
+                      >
+                        <p className="text-sm">
+                          ({subItem.kode_bab}) ~ {subItem.nama_bab}
+                        </p>
+                        <div className="flex flex-col items-center">
+                          <p className="text-base font-semibold">
+                            {subItem.jumlah_soal}
+                          </p>
+                          <p className="text-xs text-gray-500">SOAL</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -159,5 +189,4 @@ const DaftarBab = () => {
     </div>
   );
 };
-
 export default DaftarBab;
