@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import ArrowDropDownCircleIcon from "@mui/icons-material/ArrowDropDownCircle";
 import ArrowDropDownOutlinedIcon from "@mui/icons-material/ArrowDropDownOutlined";
 
@@ -22,6 +21,7 @@ const endpointMap = {
 };
 
 const CategoryCard = ({ kategori }) => {
+  const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
   const soalToDisplay = expanded ? kategori.soal : kategori.soal.slice(0, 2);
 
@@ -55,7 +55,15 @@ const CategoryCard = ({ kategori }) => {
         )}
       </div>
       {soalToDisplay.map((soal, i) => (
-        <div key={i} className="bg-white shadow-md rounded-lg p-4 mt-2 border">
+        <div
+          key={i}
+          className="bg-white shadow-md rounded-lg p-4 mt-2 border cursor-pointer"
+          onClick={() => {
+            if (soal.nama_jenis_produk === "e-Latihan Ekstra") {
+              navigate(`/dashboard/daftarBab/${soal.id_bundel}`);
+            }
+          }}
+        >
           <div className="flex justify-between items-center">
             <div>
               <span className="bg-gray-200 px-2 py-1 rounded text-sm font-semibold inline-block mb-1">
@@ -81,12 +89,12 @@ const CategoryCard = ({ kategori }) => {
 };
 
 const Soal = () => {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const queryMenu = searchParams.get("menu");
   const [selectedMenu, setSelectedMenu] = useState(queryMenu || "buku-sakti");
   const [data, setData] = useState([]);
   const [menuBuku, setMenuBuku] = useState([]);
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (queryMenu && queryMenu !== selectedMenu) {
@@ -178,9 +186,6 @@ const Soal = () => {
           }, []);
 
           setMenuBuku(transformedMenu);
-          if (!selectedMenu && transformedMenu.length > 0) {
-            setSelectedMenu(transformedMenu[0].id);
-          }
         }
       } catch (error) {
         console.error("Error fetching menu buku:", error);
@@ -188,12 +193,13 @@ const Soal = () => {
     };
 
     fetchMenu();
-  }, [selectedMenu]);
+  }, []);
 
   const handleSelectChange = (e) => {
     const newValue = e.target.value;
     setSelectedMenu(newValue);
     navigate(`/dashboard/soal?menu=${newValue}`);
+    window.location.reload();
   };
 
   return (
