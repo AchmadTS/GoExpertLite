@@ -17,7 +17,7 @@ const remoteEndpoints = {
     "soal-racing": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-racing"
 };
 
-app.post("/api/:route", async (req, res) => {
+app.get("/api/:route", async (req, res) => {
     const routeName = req.params.route;
     const targetUrl = remoteEndpoints[routeName];
 

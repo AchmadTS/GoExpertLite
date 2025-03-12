@@ -10,14 +10,17 @@ const listIdProduk = [
   42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
 ];
 
+const API_BASE_URL =
+  "https://go-expert-lite-93el5qxuc-achmad-tirto-sudiros-projects.vercel.app";
+
 const endpointMap = {
-  "buku-sakti": "/api/buku-sakti",
-  76: "/api/buku-sakti",
-  78: "/api/soal-koding",
-  82: "/api/soal-referensi",
-  16: "/api/soal-kuis",
-  77: "/api/paket-intensif",
-  80: "/api/soal-racing",
+  "buku-sakti": `${API_BASE_URL}/api/buku-sakti`,
+  76: `${API_BASE_URL}/api/buku-sakti`,
+  78: `${API_BASE_URL}/api/soal-koding`,
+  82: `${API_BASE_URL}/api/soal-referensi`,
+  16: `${API_BASE_URL}/api/soal-kuis`,
+  77: `${API_BASE_URL}/api/paket-intensif`,
+  80: `${API_BASE_URL}/api/soal-racing`,
 };
 
 const CategoryCard = ({ kategori }) => {
