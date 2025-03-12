@@ -11,13 +11,13 @@ const listIdProduk = [
 ];
 
 const endpointMap = {
-  "buku-sakti": "http://192.168.117.112:3001/api/buku-sakti",
-  76: "http://192.168.117.112:3001/api/buku-sakti",
-  78: "http://192.168.117.112:3001/api/soal-koding",
-  82: "http://192.168.117.112:3001/api/soal-referensi",
-  16: "http://192.168.117.112:3001/api/soal-kuis",
-  77: "http://192.168.117.112:3001/api/paket-intensif",
-  80: "http://192.168.117.112:3001/api/soal-racing",
+  "buku-sakti": "https://192.168.117.112:3001/api/buku-sakti",
+  76: "https://192.168.117.112:3001/api/buku-sakti",
+  78: "https://192.168.117.112:3001/api/soal-koding",
+  82: "https://192.168.117.112:3001/api/soal-referensi",
+  16: "https://192.168.117.112:3001/api/soal-kuis",
+  77: "https://192.168.117.112:3001/api/paket-intensif",
+  80: "https://192.168.117.112:3001/api/soal-racing",
 };
 
 const CategoryCard = ({ kategori }) => {
