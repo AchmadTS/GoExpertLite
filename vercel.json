@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/dashboard/soal",
-      "destination": "/"
+      "source": "/api/buku-sakti/:path*",
+      "destination": "http://192.168.117.112:3001/api/buku-sakti/:path*"
     }
   ],
   "redirects": [
