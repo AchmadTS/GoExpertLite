@@ -1,14 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/:path*"
+      "source": "/api/buku-sakti/:path*",
+      "destination": "http://192.168.117.112:3001/api/buku-sakti/:path*"
     }
   ],
   "redirects": [
     {
-       "source": "/api/buku-sakti/:path*",
-       "destination": "http://192.168.117.112:3001/api/buku-sakti/:path*"
+      "source": "/",
+      "destination": "/dashboard/soal",
+      "permanent": true
     }
   ]
 }
