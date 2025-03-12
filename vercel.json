@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/api/buku-sakti/:path*",
+      "source": "/api/:path*",
       "destination": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/:path*"
     }
   ],
