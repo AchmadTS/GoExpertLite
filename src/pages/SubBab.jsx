@@ -18,6 +18,8 @@ const SubBab = () => {
   const currentSoal = subBabData[selectedSoalIndex] || {};
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
+  const baseMediaUrl =
+    "https://assets.ganeshaoperationexpert.com/banksoal/media";
 
   useEffect(() => {
     const fetchData = async () => {
@@ -90,6 +92,15 @@ const SubBab = () => {
         : [currentSoal.id_soal]
     );
   };
+
+  const wacanaWithImages = currentSoal.wacana?.replace(
+    /{{root_media}}/g,
+    baseMediaUrl
+  );
+  const soalWithImages = currentSoal.soal?.replace(
+    /{{root_media}}/g,
+    baseMediaUrl
+  );
 
   if (loading) {
     return <p className="text-center mt-10">Memuat soal...</p>;
@@ -232,20 +243,36 @@ const SubBab = () => {
           </div>
         )}
         <div className="bg-white p-6 rounded-2xl shadow mt-4">
-          {currentSoal.wacana && (
+          {wacanaWithImages && (
             <div className="mb-4">
               <p
                 className="text-gray-800 text-base"
-                dangerouslySetInnerHTML={{ __html: currentSoal.wacana }}
+                dangerouslySetInnerHTML={{ __html: wacanaWithImages }}
               />
+              {!wacanaWithImages.includes("<img") && currentSoal.wacana_img && (
+                <img
+                  src={currentSoal.wacana_img}
+                  alt="Wacana"
+                  className="mt-2 max-w-full mx-auto rounded-lg shadow-md"
+                />
+              )}
             </div>
           )}
 
-          {currentSoal.soal ? (
-            <p
-              className="text-gray-800 text-base mt-4"
-              dangerouslySetInnerHTML={{ __html: currentSoal.soal }}
-            />
+          {soalWithImages ? (
+            <div className="mt-4">
+              <p
+                className="text-gray-800 text-base"
+                dangerouslySetInnerHTML={{ __html: soalWithImages }}
+              />
+              {!soalWithImages.includes("<img") && currentSoal.soal_img && (
+                <img
+                  src={currentSoal.soal_img}
+                  alt="Soal"
+                  className="mt-2 max-w-full mx-auto rounded-lg shadow-md"
+                />
+              )}
+            </div>
           ) : (
             <p className="text-gray-500 text-center">Soal tidak tersedia</p>
           )}
@@ -268,8 +295,15 @@ const SubBab = () => {
                 <tbody>
                   {currentSoal.opsi.opsi.map((item, index) => {
                     const key = Object.keys(item)[0];
+                    const isSolutionShown = showSolution.includes(
+                      currentSoal.id_soal
+                    );
+
                     return (
-                      <tr key={index} className="text-center">
+                      <tr
+                        key={index}
+                        className={`text-center transition-all duration-300 ${isSolutionShown}`}
+                      >
                         <td
                           className="border border-gray-300 px-4 py-2 text-left"
                           dangerouslySetInnerHTML={{ __html: item[key].text }}
@@ -283,14 +317,20 @@ const SubBab = () => {
                               type="radio"
                               name={`jawaban_${index}`}
                               value={jawaban.urut}
-                              checked={jawaban.jawaban}
+                              checked={
+                                isSolutionShown ? jawaban.jawaban : false
+                              }
                               disabled
                               className="hidden peer"
                             />
-
                             <div className="flex justify-center items-center">
-                              <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500">
-                                {jawaban.jawaban && (
+                              <div
+                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center
+                      ${
+                        jawaban.jawaban ? "border-gray-300" : "border-gray-300"
+                      }`}
+                              >
+                                {isSolutionShown && jawaban.jawaban && (
                                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                                 )}
                               </div>
@@ -304,7 +344,6 @@ const SubBab = () => {
               </table>
             </div>
           )}
-
           {currentSoal.tipe_soal !== "PBT" && (
             <div className="mt-4">
               {currentSoal?.opsi?.opsi &&
