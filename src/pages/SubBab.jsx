@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import StarPurple500Outlined from "@mui/icons-material/StarPurple500Outlined";
 import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
-import DangerousOutlined from "@mui/icons-material/DangerousOutlined";
 import ArrowBackIosOutlinedIcon from "@mui/icons-material/ArrowBackIosOutlined";
 import ArrowDropDownOutlined from "@mui/icons-material/ArrowDropDownOutlined";
 import ChevronLeftOutlined from "@mui/icons-material/ChevronLeftOutlined";
@@ -14,7 +13,8 @@ const SubBab = () => {
   const numberListRef = useRef(null);
   const [subBabData, setSubBabData] = useState([]);
   const [selectedSoalIndex, setSelectedSoalIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [solvedQuestions, setSolvedQuestions] = useState([]);
+  const [showSolution, setShowSolution] = useState([]);
   const currentSoal = subBabData[selectedSoalIndex] || {};
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -77,6 +77,20 @@ const SubBab = () => {
     };
   }, [showNumberList]);
 
+  const handleShowSolution = () => {
+    setShowSolution((prev) =>
+      Array.isArray(prev)
+        ? [...new Set([...prev, currentSoal.id_soal])]
+        : [currentSoal.id_soal]
+    );
+
+    setSolvedQuestions((prev) =>
+      Array.isArray(prev)
+        ? [...new Set([...prev, currentSoal.id_soal])]
+        : [currentSoal.id_soal]
+    );
+  };
+
   if (loading) {
     return <p className="text-center mt-10">Memuat soal...</p>;
   }
@@ -124,7 +138,9 @@ const SubBab = () => {
                 <div
                   key={soal.id_soal}
                   className={`w-14 h-14 flex items-center justify-center rounded-full cursor-pointer border text-lg font-semibold ${
-                    index === selectedSoalIndex
+                    solvedQuestions.includes(soal.id_soal)
+                      ? "bg-gray-500 text-white border-gray-500"
+                      : index === selectedSoalIndex
                       ? "bg-white text-red-600 border-red-600"
                       : "text-black border-gray-300"
                   }`}
@@ -194,11 +210,14 @@ const SubBab = () => {
                 subBabData.map((soal, index) => (
                   <button
                     key={soal.id_soal}
-                    className={`w-10 h-10 flex items-center justify-center rounded-full border ${
-                      index === selectedSoalIndex
-                        ? "bg-gray-800 text-white"
-                        : "bg-white text-black"
-                    }`}
+                    className={`w-10 h-10 flex items-center justify-center rounded-full border transition-all duration-300
+          ${
+            showSolution.includes(soal.id_soal)
+              ? "bg-gray-400 text-white border-gray-400"
+              : index === selectedSoalIndex
+              ? "bg-gray-800 text-white"
+              : "bg-white text-black border-gray-300"
+          }`}
                     onClick={() => setSelectedSoalIndex(index)}
                   >
                     {soal.nomor_soal}
@@ -297,28 +316,32 @@ const SubBab = () => {
                   return (
                     <div
                       key={index}
-                      className={`flex items-center md:p-5 justify-between text-center p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
-                        selectedAnswer === key
-                          ? value.bobot > 0
-                            ? "bg-red-500 text-white"
-                            : "bg-gray-400 text-white"
-                          : "bg-white"
+                      className={`relative flex items-center justify-between text-left md:p-5 p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
+                        showSolution.includes(currentSoal.id_soal) &&
+                        (value.bobot > 0 || Number(value.bobot) > 0)
+                          ? "bg-red-500 text-white border-red-500"
+                          : "bg-white border-gray-300"
                       }`}
-                      onClick={() => setSelectedAnswer(key)}
+                      style={{ paddingRight: "50px" }}
                     >
                       <span
-                        className="text-base"
+                        className="text-base flex-1"
                         dangerouslySetInnerHTML={{ __html: value.text }}
                       />
-                      {selectedAnswer === key &&
-                        (value.bobot > 0 ? (
+
+                      {showSolution.includes(currentSoal.id_soal) &&
+                        (value.bobot > 0 || Number(value.bobot) > 0) && (
                           <CheckCircleOutlineOutlined
-                            className="text-green-300"
-                            size={24}
+                            className="text-green-500"
+                            style={{
+                              fontSize: "25px",
+                              width: "25px",
+                              height: "25px",
+                              position: "absolute",
+                              right: "15px",
+                            }}
                           />
-                        ) : (
-                          <DangerousOutlined className="text-white" size={24} />
-                        ))}
+                        )}
                     </div>
                   );
                 })
@@ -342,7 +365,10 @@ const SubBab = () => {
             />
           </div>
           <div className="flex justify-center md:mt-[1.5%]">
-            <button className="bg-red-500 text-white px-6 py-3 mt-5 rounded-2xl shadow-md text-center w-full max-w-xs">
+            <button
+              className="bg-red-500 text-white px-6 py-3 mt-5 rounded-2xl shadow-md text-center w-full max-w-xs"
+              onClick={handleShowSolution}
+            >
               Tampilkan Solusi
             </button>
           </div>
