@@ -7,8 +7,8 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/dashboard/soal",
+      "source": "/api/:path*",
+      "destination": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/:path*",
       "permanent": true
     }
   ]

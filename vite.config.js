@@ -6,10 +6,11 @@ export default defineConfig({
     server: {
         proxy: {
             "/api": {
-                target: "https://go-expert-lite-93el5qxuc-achmad-tirto-sudiros-projects.vercel.app",
+                target: "http://localhost:3001",
                 changeOrigin: true,
                 secure: false,
             },
         },
     },
 });
+
