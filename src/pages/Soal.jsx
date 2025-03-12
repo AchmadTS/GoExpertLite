@@ -10,8 +10,7 @@ const listIdProduk = [
   42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
 ];
 
-const API_BASE_URL =
-  "https://go-expert-lite.vercel.app/dashboard/soal";
+const API_BASE_URL = "https://go-expert-lite.vercel.app/api";
 
 const endpointMap = {
   "buku-sakti": `${API_BASE_URL}/api/buku-sakti`,

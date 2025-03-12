@@ -1,15 +1,15 @@
 {
-  "rewrites": [
+  "version": 2,
+  "builds": [
     {
-      "source": "/api/buku-sakti/:path*",
-      "destination": "http://192.168.117.112:3001/api/buku-sakti/:path*"
+      "src": "server.js",
+      "use": "@vercel/node"
     }
   ],
-  "redirects": [
+  "rewrites": [
     {
-      "source": "/",
-      "destination": "/dashboard/soal",
-      "permanent": true
+      "source": "/api/:path*",
+      "destination": "/server.js"
     }
   ]
 }
