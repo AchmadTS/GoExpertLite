@@ -11,10 +11,7 @@ const listIdProduk = [
 ];
 
 const API_BASE_URL =
-  // eslint-disable-next-line no-undef
-  process.env.NODE_ENV === "production"
-    ? "https://go-expert-lite.vercel.app/api"
-    : "http://localhost:3001/api";
+  "https://go-expert-lite-i3ksl3l6f-achmad-tirto-sudiros-projects.vercel.app";
 
 const endpointMap = {
   "buku-sakti": `${API_BASE_URL}/buku-sakti`,
@@ -25,7 +22,6 @@ const endpointMap = {
   77: `${API_BASE_URL}/paket-intensif`,
   80: `${API_BASE_URL}/soal-racing`,
 };
-
 
 const CategoryCard = ({ kategori }) => {
   const navigate = useNavigate();
