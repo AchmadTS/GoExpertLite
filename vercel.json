@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/buku-sakti/:path*",
-      "destination": "https://api.ganeshaoperationexpert.com*"
+      "destination": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/:path*"
     }
   ],
   "redirects": [

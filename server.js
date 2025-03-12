@@ -1,8 +1,6 @@
 import express from "express";
 import { request } from "undici";
 import cors from "cors";
-import fs from "fs";
-import https from "https";
 
 const app = express();
 app.use(express.json());
@@ -46,11 +44,8 @@ app.post("/api/:route", async (req, res) => {
     }
 });
 
-const options = {
-    key: fs.readFileSync("/path/to/your/private-key.pem"),
-    cert: fs.readFileSync("/path/to/your/certificate.pem")
-};
-
-https.createServer(options, app).listen(3001, () => {
-    console.log("Proxy server berjalan di port 3001 dengan HTTPS");
+// eslint-disable-next-line no-undef
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+    console.log(`Proxy server berjalan di port ${PORT} menggunakan HTTP`);
 });

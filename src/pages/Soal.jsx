@@ -10,15 +10,22 @@ const listIdProduk = [
   42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
 ];
 
+const API_BASE_URL =
+  // eslint-disable-next-line no-undef
+  process.env.NODE_ENV === "production"
+    ? "https://go-expert-lite.vercel.app/api"
+    : "http://localhost:3001/api";
+
 const endpointMap = {
-  "buku-sakti": "/api/buku-sakti",
-  76: "/api/buku-sakti",
-  78: "/api/soal-koding",
-  82: "/api/soal-referensi",
-  16: "/api/soal-kuis",
-  77: "/api/paket-intensif",
-  80: "/api/soal-racing",
+  "buku-sakti": `${API_BASE_URL}/buku-sakti`,
+  76: `${API_BASE_URL}/buku-sakti`,
+  78: `${API_BASE_URL}/soal-koding`,
+  82: `${API_BASE_URL}/soal-referensi`,
+  16: `${API_BASE_URL}/soal-kuis`,
+  77: `${API_BASE_URL}/paket-intensif`,
+  80: `${API_BASE_URL}/soal-racing`,
 };
+
 
 const CategoryCard = ({ kategori }) => {
   const navigate = useNavigate();
