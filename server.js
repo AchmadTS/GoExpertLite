@@ -1,10 +1,5 @@
-import express from "express";
+// eslint-disable-next-line no-unused-vars
 import { request } from "undici";
-import cors from "cors";
-
-const app = express();
-app.use(express.json());
-app.use(cors());
 
 const remoteEndpoints = {
     "buku-sakti": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/lateks",
@@ -15,16 +10,16 @@ const remoteEndpoints = {
     "soal-racing": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-racing"
 };
 
-app.post("/api/:route", async (req, res) => {
-    const routeName = req.params.route;
-    const targetUrl = remoteEndpoints[routeName];
+export default async function handler(req, res) {
+    const { route } = req.query;
+    const targetUrl = remoteEndpoints[route];
 
     if (!targetUrl) {
         return res.status(404).json({ error: "Endpoint tidak ditemukan" });
     }
 
     try {
-        const { statusCode, body } = await request(targetUrl, {
+        const response = await fetch(targetUrl, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -32,20 +27,10 @@ app.post("/api/:route", async (req, res) => {
             },
         });
 
-        let data = "";
-        for await (const chunk of body) {
-            data += chunk;
-        }
-
-        res.status(statusCode).json(JSON.parse(data));
+        const data = await response.json();
+        res.status(response.status).json(data);
     } catch (error) {
         console.error("Error fetching data:", error);
         res.status(500).json({ error: "Gagal mengambil data dari server" });
     }
-});
-
-// eslint-disable-next-line no-undef
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-    console.log(`Proxy server berjalan di port ${PORT} menggunakan HTTP`);
-});
+}
