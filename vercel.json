@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    {
+      "source": "/dashboard/soal",
+      "destination": "/"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/dashboard/soal",
+      "permanent": true
+    }
+  ]
+}
