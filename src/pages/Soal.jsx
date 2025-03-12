@@ -11,7 +11,7 @@ const listIdProduk = [
 ];
 
 const API_BASE_URL =
-  "https://go-expert-lite-93el5qxuc-achmad-tirto-sudiros-projects.vercel.app/api";
+  "https://go-expert-lite-93el5qxuc-achmad-tirto-sudiros-projects.vercel.app/dashboard/soal";
 
 const endpointMap = {
   "buku-sakti": `${API_BASE_URL}/buku-sakti`,
