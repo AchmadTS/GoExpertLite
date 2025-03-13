@@ -20,32 +20,38 @@ app.post("/api/:route", async (req, res) => {
     const targetUrl = remoteEndpoints[routeName];
 
     if (!targetUrl) {
-        return res.status(404).json({ error: "Endpoint tidak ditemukan" });
+        return res.status(404).json({ error: "Endpoint not found" });
     }
 
+    const payload = req.body;
+    const payloadString = JSON.stringify(payload);
+
     try {
-        const { statusCode, body } = await request(targetUrl, {
+        const { statusCode, headers, body } = await request(targetUrl, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
                 "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
+                // eslint-disable-next-line no-undef
+                "Content-Length": Buffer.byteLength(payloadString)
             },
+            body: payloadString,
         });
 
         let data = "";
         for await (const chunk of body) {
             data += chunk;
         }
+        res.status(statusCode).set(headers).send(data);
 
-        res.status(statusCode).json(JSON.parse(data));
     } catch (error) {
-        console.error("Error fetching data:", error);
-        res.status(500).json({ error: "Gagal mengambil data dari server" });
+        console.error("Error fetching data with undici:", error);
+        res.status(500).json({ error: error.message });
     }
 });
 
 // eslint-disable-next-line no-undef
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-    console.log(`Proxy server berjalan di port ${PORT} menggunakan HTTP`);
+    console.log(`Proxy server running on port ${PORT}`);
 });

@@ -6,6 +6,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Soal from "./pages/Soal";
 import DaftarBab from "./pages/DaftarBab";
 import SubBab from "./pages/SubBab";
+import Bundel from "./pages/Bundel";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
               <Route path="soal" element={<Soal />} />
               <Route path="daftarBab/:id_bundel" element={<DaftarBab />} />
               <Route path="subBab/:id_bundel/:kode_bab" element={<SubBab />} />
+              <Route path="bundel/:id_bundel" element={<Bundel />} />
             </Routes>
           }
         />
