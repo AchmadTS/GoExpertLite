@@ -19,7 +19,7 @@ const Bundel = () => {
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
   const baseMediaUrl =
-    "https://assets.ganeshaoperationexpert.com/banksoal/media";
+    "https://assets.ganeshaoperationexpert.com/banksoal/media/";
 
   useEffect(() => {
     const fetchData = async () => {
@@ -123,6 +123,7 @@ const Bundel = () => {
     /{{root_media}}/g,
     baseMediaUrl
   );
+
   const soalWithImages = currentSoal.soal?.replace(
     /{{root_media}}/g,
     baseMediaUrl
