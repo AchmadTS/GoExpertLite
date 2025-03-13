@@ -14,7 +14,7 @@ const SubBab = () => {
   const [subBabData, setSubBabData] = useState([]);
   const [selectedSoalIndex, setSelectedSoalIndex] = useState(0);
   const [solvedQuestions, setSolvedQuestions] = useState([]);
-  const [showSolution, setShowSolution] = useState([]);
+  const [showSolution, setSolutions] = useState({});
   const currentSoal = subBabData[selectedSoalIndex] || {};
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -79,18 +79,43 @@ const SubBab = () => {
     };
   }, [showNumberList]);
 
-  const handleShowSolution = () => {
-    setShowSolution((prev) =>
-      Array.isArray(prev)
-        ? [...new Set([...prev, currentSoal.id_soal])]
-        : [currentSoal.id_soal]
-    );
-
-    setSolvedQuestions((prev) =>
-      Array.isArray(prev)
-        ? [...new Set([...prev, currentSoal.id_soal])]
-        : [currentSoal.id_soal]
-    );
+  const handleShowSolution = async () => {
+    if (!currentSoal.id_soal) return;
+    try {
+      const response = await fetch(
+        `https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v1/solusi-mobile/solusi/${currentSoal.id_soal}`,
+        {
+          method: "GET",
+          headers: {
+            "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
+          },
+        }
+      );
+ 
+      if (!response.ok) {
+        throw new Error("Gagal mengambil solusi");
+      }
+ 
+      const data = await response.json();
+      let solusiText = data.data?.solusi || "Solusi tidak tersedia.";
+      solusiText = solusiText.replace(
+        /{{root_media}}/g,
+        "https://assets.ganeshaoperationexpert.com/banksoal/media"
+      );
+ 
+      setSolutions((prev) => ({
+        ...prev,
+        [currentSoal.id_soal]: solusiText,
+      }));
+ 
+      setSolvedQuestions((prev) =>
+        Array.isArray(prev)
+          ? [...new Set([...prev, currentSoal.id_soal])]
+          : [currentSoal.id_soal]
+      );
+    } catch (error) {
+      console.error("Error fetching solusi:", error);
+    }
   };
 
   const wacanaWithImages = currentSoal.wacana?.replace(
@@ -295,9 +320,8 @@ const SubBab = () => {
                 <tbody>
                   {currentSoal.opsi.opsi.map((item, index) => {
                     const key = Object.keys(item)[0];
-                    const isSolutionShown = showSolution.includes(
-                      currentSoal.id_soal
-                    );
+                    const isSolutionShown =
+                      showSolution[currentSoal.id_soal] !== undefined;
 
                     return (
                       <tr
@@ -325,10 +349,11 @@ const SubBab = () => {
                             />
                             <div className="flex justify-center items-center">
                               <div
-                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center
-                      ${
-                        jawaban.jawaban ? "border-gray-300" : "border-gray-300"
-                      }`}
+                                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                                  jawaban.jawaban
+                                    ? "border-gray-300"
+                                    : "border-gray-300"
+                                }`}
                               >
                                 {isSolutionShown && jawaban.jawaban && (
                                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
@@ -356,7 +381,7 @@ const SubBab = () => {
                     <div
                       key={index}
                       className={`relative flex items-center justify-between text-left md:p-5 p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
-                        showSolution.includes(currentSoal.id_soal) &&
+                        showSolution[currentSoal.id_soal] &&
                         (value.bobot > 0 || Number(value.bobot) > 0)
                           ? "bg-red-500 text-white border-red-500"
                           : "bg-white border-gray-300"
@@ -368,7 +393,7 @@ const SubBab = () => {
                         dangerouslySetInnerHTML={{ __html: value.text }}
                       />
 
-                      {showSolution.includes(currentSoal.id_soal) &&
+                      {showSolution[currentSoal.id_soal] &&
                         (value.bobot > 0 || Number(value.bobot) > 0) && (
                           <CheckCircleOutlineOutlined
                             className="text-green-500"
@@ -411,6 +436,20 @@ const SubBab = () => {
               Tampilkan Solusi
             </button>
           </div>
+          {showSolution[currentSoal.id_soal] ? (
+            <div className="mt-4 p-4 border rounded-lg bg-gray-100">
+              <div
+                className="text-gray-800"
+                dangerouslySetInnerHTML={{
+                  __html: showSolution[currentSoal.id_soal],
+                }}
+              />
+            </div>
+          ) : (
+            solvedQuestions.includes(currentSoal.id_soal) && (
+              <p className="mt-4 text-center text-gray-500">Memuat solusi...</p>
+            )
+          )}
         </div>
       </div>
     </div>
