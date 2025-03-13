@@ -14,7 +14,7 @@ const Bundel = () => {
   const [subBabData, setSubBabData] = useState([]);
   const [selectedSoalIndex, setSelectedSoalIndex] = useState(0);
   const [solvedQuestions, setSolvedQuestions] = useState([]);
-  const [showSolution, setSolutions] = useState({});
+  const [showSolution, setSolutions] = useState("");
   const currentSoal = subBabData[selectedSoalIndex] || {};
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -83,7 +83,6 @@ const Bundel = () => {
 
   const handleShowSolution = async () => {
     if (!currentSoal.id_soal) return;
-
     try {
       const response = await fetch(
         `https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v1/solusi-mobile/solusi/${currentSoal.id_soal}`,
@@ -100,15 +99,13 @@ const Bundel = () => {
       }
 
       const data = await response.json();
-      let solusiText = data.data?.solusi || "Solusi tidak tersedia.";
-      solusiText = solusiText.replace(
-        /{{root_media}}/g,
-        "https://assets.ganeshaoperationexpert.com/banksoal/media"
-      );
-
+      let solusiText = data.data?.solusi || "";
+      let theKingText = data.data?.the_king || "";
+      solusiText = solusiText.replace(/{{root_media}}/g, baseMediaUrl);
+      theKingText = theKingText.replace(/{{root_media}}/g, baseMediaUrl);
       setSolutions((prev) => ({
         ...prev,
-        [currentSoal.id_soal]: solusiText,
+        [currentSoal.id_soal]: `${theKingText} <br> ${solusiText}`,
       }));
 
       setSolvedQuestions((prev) =>
@@ -378,7 +375,7 @@ const Bundel = () => {
               </table>
             </div>
           )}
-          {currentSoal.tipe_soal !== "PBT" && (
+          {currentSoal.tipe_soal === "PGB" && (
             <div className="mt-4">
               {currentSoal?.opsi?.opsi &&
               Array.isArray(currentSoal.opsi.opsi) ? (
@@ -434,6 +431,76 @@ const Bundel = () => {
               )}
             </div>
           )}
+
+          {currentSoal.tipe_soal === "PBCT" && (
+            <div className="mt-4">
+              {currentSoal?.opsi?.opsi &&
+              Array.isArray(currentSoal.opsi.opsi) ? (
+                currentSoal.opsi.opsi.map((option, index) => {
+                  const key = Object.keys(option)[0];
+                  const value = option[key];
+                  const opsiWithImages = replaceRootMedia(value);
+
+                  return (
+                    <div
+                      key={index}
+                      className={`relative flex items-center justify-between text-left md:p-5 p-3 my-5 mb-1 rounded-3xl cursor-pointer shadow-md border transition-all duration-300 ${
+                        showSolution[currentSoal.id_soal] &&
+                        currentSoal.opsi.kunci.includes(key)
+                          ? "bg-red-500 text-white border-red-500"
+                          : "bg-white border-gray-300"
+                      }`}
+                      style={{ paddingRight: "50px" }}
+                    >
+                      {/<img\s/.test(opsiWithImages) ? (
+                        <img
+                          src={opsiWithImages.match(/src=['"]([^'"]+)['"]/)[1]}
+                          alt="Opsi Gambar"
+                          className="max-w-full h-auto mx-auto"
+                        />
+                      ) : (
+                        <span
+                          className="text-base flex-1"
+                          dangerouslySetInnerHTML={{ __html: opsiWithImages }}
+                        />
+                      )}
+
+                      <input
+                        type="checkbox"
+                        name={`jawaban_${index}`}
+                        value={key}
+                        disabled
+                        checked={
+                          showSolution[currentSoal.id_soal]
+                            ? currentSoal.opsi.kunci.includes(key)
+                            : false
+                        }
+                        className="hidden peer"
+                      />
+
+                      {showSolution[currentSoal.id_soal] &&
+                        currentSoal.opsi.kunci.includes(key) && (
+                          <CheckCircleOutlineOutlined
+                            className="text-green-500"
+                            style={{
+                              fontSize: "25px",
+                              width: "25px",
+                              height: "25px",
+                              position: "absolute",
+                              right: "15px",
+                            }}
+                          />
+                        )}
+                    </div>
+                  );
+                })
+              ) : (
+                <p className="text-gray-500 text-center">
+                  Tidak ada opsi tersedia
+                </p>
+              )}
+            </div>
+          )}
         </div>
         <div className="mb-15">
           <div className="fixed bottom-0 left-0 md:left-1/2 md:mx-1.5 transform md:-translate-x-1/3 w-full md:w-[72%] bg-white shadow-md rounded-t-2xl py-3 flex items-center justify-center gap-4 px-4">
@@ -454,19 +521,12 @@ const Bundel = () => {
               Tampilkan Solusi
             </button>
           </div>
-          {showSolution[currentSoal.id_soal] ? (
-            <div className="mt-4 p-4 border rounded-lg bg-gray-100">
-              <div
-                className="text-gray-800"
-                dangerouslySetInnerHTML={{
-                  __html: showSolution[currentSoal.id_soal],
-                }}
-              />
-            </div>
-          ) : (
-            solvedQuestions.includes(currentSoal.id_soal) && (
-              <p className="mt-4 text-center text-gray-500">Memuat solusi...</p>
-            )
+          {showSolution[currentSoal.id_soal] && (
+            <div
+              dangerouslySetInnerHTML={{
+                __html: showSolution[currentSoal.id_soal],
+              }}
+            />
           )}
         </div>
       </div>
