@@ -18,8 +18,10 @@ const SubBab = () => {
   const currentSoal = subBabData[selectedSoalIndex] || {};
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
-  const baseMediaUrl =
+  const baseMediaUrlWacana =
     "https://assets.ganeshaoperationexpert.com/banksoal/media/";
+  const baseMediaUrl =
+    "https://assets.ganeshaoperationexpert.com/banksoal/media";
 
   useEffect(() => {
     const fetchData = async () => {
@@ -91,23 +93,23 @@ const SubBab = () => {
           },
         }
       );
- 
+
       if (!response.ok) {
         throw new Error("Gagal mengambil solusi");
       }
- 
+
       const data = await response.json();
       let solusiText = data.data?.solusi || "Solusi tidak tersedia.";
       solusiText = solusiText.replace(
         /{{root_media}}/g,
         "https://assets.ganeshaoperationexpert.com/banksoal/media"
       );
- 
+
       setSolutions((prev) => ({
         ...prev,
         [currentSoal.id_soal]: solusiText,
       }));
- 
+
       setSolvedQuestions((prev) =>
         Array.isArray(prev)
           ? [...new Set([...prev, currentSoal.id_soal])]
@@ -120,13 +122,18 @@ const SubBab = () => {
 
   const wacanaWithImages = currentSoal.wacana?.replace(
     /{{root_media}}/g,
-    baseMediaUrl
+    baseMediaUrlWacana
   );
-  
+
   const soalWithImages = currentSoal.soal?.replace(
     /{{root_media}}/g,
     baseMediaUrl
   );
+
+  const replaceRootMedia = (text) => {
+    if (!text) return "";
+    return text.replace(/\{\{\s*root_media\s*\}\}/g, baseMediaUrl);
+  };
 
   if (loading) {
     return <p className="text-center mt-10">Memuat soal...</p>;
@@ -377,6 +384,7 @@ const SubBab = () => {
                 currentSoal.opsi.opsi.map((option, index) => {
                   const key = Object.keys(option)[0];
                   const value = option[key];
+                  const opsiWithImages = replaceRootMedia(value.text);
 
                   return (
                     <div
@@ -389,10 +397,18 @@ const SubBab = () => {
                       }`}
                       style={{ paddingRight: "50px" }}
                     >
-                      <span
-                        className="text-base flex-1"
-                        dangerouslySetInnerHTML={{ __html: value.text }}
-                      />
+                      {/<img\s/.test(opsiWithImages) ? (
+                        <img
+                          src={opsiWithImages.match(/src=['"]([^'"]+)['"]/)[1]}
+                          alt="Opsi Gambar"
+                          className="max-w-full h-auto mx-auto"
+                        />
+                      ) : (
+                        <span
+                          className="text-base flex-1"
+                          dangerouslySetInnerHTML={{ __html: opsiWithImages }}
+                        />
+                      )}
 
                       {showSolution[currentSoal.id_soal] &&
                         (value.bobot > 0 || Number(value.bobot) > 0) && (
