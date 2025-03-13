@@ -431,7 +431,7 @@ const Bundel = () => {
           </div>
           <div className="flex justify-center md:mt-[1.5%]">
             <button
-              className="bg-red-500 text-white px-6 py-3 mt-5 rounded-2xl shadow-md text-center w-full max-w-xs"
+              className="bg-red-500 text-white px-6 py-3 mt-5 rounded-2xl shadow-md text-center w-full max-w-xs cursor-pointer"
               onClick={handleShowSolution}
             >
               Tampilkan Solusi
