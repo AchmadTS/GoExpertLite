@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import express from "express";
 import { request } from "undici";
 import cors from "cors";
@@ -23,29 +24,29 @@ app.post("/api/:route", async (req, res) => {
         return res.status(404).json({ error: "Endpoint not found" });
     }
 
-    const payload = req.body;
-    const payloadString = JSON.stringify(payload);
+    const payload = JSON.stringify(req.body);
 
     try {
         const { statusCode, headers, body } = await request(targetUrl, {
-            method: "GET",
+            method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
                 // eslint-disable-next-line no-undef
-                "Content-Length": Buffer.byteLength(payloadString)
+                "Content-Length": Buffer.byteLength(payload),
             },
-            body: payloadString,
+            body: payload,
         });
 
         let data = "";
         for await (const chunk of body) {
             data += chunk;
         }
-        res.status(statusCode).set(headers).send(data);
+
+        res.status(statusCode).json(JSON.parse(data));
 
     } catch (error) {
-        console.error("Error fetching data with undici:", error);
+        console.error("Error fetching data:", error);
         res.status(500).json({ error: error.message });
     }
 });

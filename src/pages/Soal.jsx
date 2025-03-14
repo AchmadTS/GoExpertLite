@@ -118,10 +118,21 @@ const Soal = () => {
       try {
         const response = await fetch(apiUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(payload),
         });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
         const result = await response.json();
+        if (!result.data) {
+          throw new Error("Invalid data structure from API");
+        }
+
         const categories = Object.entries(result.data).map(
           ([kategoriName, soalArray]) => {
             const firstSoal = soalArray[0] || {};
@@ -133,9 +144,11 @@ const Soal = () => {
             };
           }
         );
+
         setData(categories);
       } catch (error) {
         console.error("Error fetching data:", error);
+        setData([]);
       }
     };
 
