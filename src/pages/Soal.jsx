@@ -209,7 +209,7 @@ const Soal = () => {
         >
           {menuBuku.length > 0 ? (
             menuBuku.map((item) => (
-              <option key={item.id} value={item.id}>
+              <option key={item.id} value={`${item.id}`}>
                 {item.nama}
               </option>
             ))
