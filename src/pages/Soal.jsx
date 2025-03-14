@@ -221,9 +221,17 @@ const Soal = () => {
       </div>
       <div className="p-4 flex-1">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-          {data.length > 0 ? (
-            data.map((kategori, index) => (
-              <CategoryCard key={index} kategori={kategori} />
+          {data && Object.keys(data).length > 0 ? (
+            Object.keys(data).map((kategori, index) => (
+              <CategoryCard
+                key={index}
+                kategori={{
+                  kategori,
+                  singkatan: data[kategori][0]?.singkatan || "",
+                  icon: data[kategori][0]?.icon_mapel_web || "",
+                  soal: data[kategori],
+                }}
+              />
             ))
           ) : (
             <p>Loading data...</p>
