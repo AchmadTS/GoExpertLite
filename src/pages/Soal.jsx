@@ -106,10 +106,10 @@ const Soal = () => {
   }, [queryMenu, selectedMenu]);
 
   useEffect(() => {
-    const apiUrl =
-      endpointMap[String(selectedMenu)] || endpointMap["buku-sakti"];
+    const apiUrl = endpointMap[selectedMenu] || endpointMap["buku-sakti"];
 
     const payload = {
+      route: String(selectedMenu) || "buku-sakti",
       list_id_produk: listIdProduk,
       no_register: "070120011601",
       tahun_ajaran: "2024/2025",
@@ -119,11 +119,11 @@ const Soal = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(apiUrl, {
-          method: "GET",
+          method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(payload), // Kirim payload di body
+          body: JSON.stringify(payload),
         });
 
         const result = await response.json();

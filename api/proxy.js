@@ -10,7 +10,11 @@ const remoteEndpoints = {
 };
 
 export default async function handler(req, res) {
-    const { route } = req.query;
+    if (req.method !== "POST") {
+        return res.status(405).json({ error: "Only POST requests allowed" });
+    }
+
+    const { route, ...bodyPayload } = req.body;
     const targetUrl = remoteEndpoints[route];
 
     if (!targetUrl) {
@@ -23,7 +27,8 @@ export default async function handler(req, res) {
             headers: {
                 "Content-Type": "application/json",
                 "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124"
-            }
+            },
+            body: JSON.stringify(bodyPayload)
         });
 
         let data = "";
