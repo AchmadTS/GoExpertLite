@@ -1,7 +1,6 @@
 import express from "express";
 import { request } from "undici";
 import cors from "cors";
-import querystring from "querystring";
 
 const app = express();
 app.use(express.json());
@@ -24,16 +23,14 @@ app.get("/api/:route", async (req, res) => {
         return res.status(404).json({ error: "Endpoint not found" });
     }
 
-    const queryParams = querystring.stringify(req.query);
-    const fullUrl = `${targetUrl}?${queryParams}`;
-
     try {
-        const { statusCode, headers, body } = await request(fullUrl, {
+        const { statusCode, headers, body } = await request(targetUrl, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
                 "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124"
-            }
+            },
+            body: JSON.stringify(req.body)
         });
 
         let data = "";
@@ -43,7 +40,7 @@ app.get("/api/:route", async (req, res) => {
         res.status(statusCode).set(headers).send(data);
 
     } catch (error) {
-        console.error("Error fetching data with undici:", error);
+        console.error("Error fetching data:", error);
         res.status(500).json({ error: error.message });
     }
 });

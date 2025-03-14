@@ -110,34 +110,25 @@ const Soal = () => {
       endpointMap[String(selectedMenu)] || endpointMap["buku-sakti"];
 
     const payload = {
-      list_id_produk: JSON.stringify(listIdProduk),
+      list_id_produk: listIdProduk,
       no_register: "070120011601",
       tahun_ajaran: "2024/2025",
       id_sekolah: 0,
     };
 
-    const queryString = new URLSearchParams(payload).toString();
-    const fullUrl = `${apiUrl}?${queryString}`;
-
     const fetchData = async () => {
       try {
-        const response = await fetch(fullUrl, {
+        const response = await fetch(apiUrl, {
           method: "GET",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload), // Kirim payload di body
         });
+
         const result = await response.json();
-        const categories = Object.entries(result.data).map(
-          ([kategoriName, soalArray]) => {
-            const firstSoal = soalArray[0] || {};
-            return {
-              kategori: kategoriName,
-              singkatan: firstSoal.singkatan || "",
-              icon: firstSoal.icon_mapel_web || "",
-              soal: soalArray,
-            };
-          }
-        );
-        setData(categories);
+        console.log("Response Data:", result);
+        setData(result.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
