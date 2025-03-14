@@ -2,11 +2,11 @@ import { request } from "undici";
 
 const remoteEndpoints = {
     "buku-sakti": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/lateks",
-    "soal-koding": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-koding",
-    "soal-referensi": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-referensi",
-    "soal-kuis": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-kuis",
-    "paket-intensif": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/paket-intensif",
-    "soal-racing": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-racing"
+    78: "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-koding",
+    82: "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-referensi",
+    16: "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-kuis",
+    77: "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/paket-intensif",
+    80: "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-racing"
 };
 
 export default async function handler(req, res) {

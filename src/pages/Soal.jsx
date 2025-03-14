@@ -13,11 +13,11 @@ const listIdProduk = [
 const API_BASE_URL = "/api/proxy";
 const endpointMap = {
   "buku-sakti": API_BASE_URL,
-  "soal-koding": API_BASE_URL,
-  "soal-referensi": API_BASE_URL,
-  "soal-kuis": API_BASE_URL,
-  "paket-intensif": API_BASE_URL,
-  "soal-racing": API_BASE_URL,
+  78: API_BASE_URL,
+  82: API_BASE_URL,
+  16: API_BASE_URL,
+  77: API_BASE_URL,
+  80: API_BASE_URL,
 };
 
 const CategoryCard = ({ kategori }) => {
@@ -209,7 +209,7 @@ const Soal = () => {
         >
           {menuBuku.length > 0 ? (
             menuBuku.map((item) => (
-              <option key={item.id} value={`${item.id}`}>
+              <option key={item.id} value={item.id}>
                 {item.nama}
               </option>
             ))
