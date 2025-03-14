@@ -1,17 +1,16 @@
-import "./App.css";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
-// import { ToastContainer } from "react-toastify";
-// import "react-toastify/dist/ReactToastify.css";
-
-import Soal from "./pages/Soal";
-import DaftarBab from "./pages/DaftarBab";
-import SubBab from "./pages/SubBab";
-import Bundel from "./pages/Bundel";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
 function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<Navigate to="/dashboard/soal" />} />
+
         <Route
           path="/dashboard/*"
           element={
