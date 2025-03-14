@@ -11,10 +11,10 @@ const remoteEndpoints = {
 
 export default async function handler(req, res) {
     if (req.method !== "POST") {
-        return res.status(405).json({ error: "Only POST requests allowed" });
+        return res.status(405).json({ error: "Method Not Allowed" });
     }
 
-    const { route, ...bodyPayload } = req.body;
+    const { route, ...payload } = req.body;
     const targetUrl = remoteEndpoints[route];
 
     if (!targetUrl) {
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
                 "Content-Type": "application/json",
                 "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124"
             },
-            body: JSON.stringify(bodyPayload)
+            body: JSON.stringify(payload)
         });
 
         let data = "";
@@ -36,7 +36,11 @@ export default async function handler(req, res) {
             data += chunk;
         }
 
-        res.status(statusCode).set(headers).send(data);
+        Object.keys(headers).forEach((key) => {
+            res.setHeader(key, headers[key]);
+        });
+
+        res.status(statusCode).json(JSON.parse(data));
     } catch (error) {
         console.error("Error fetching data:", error);
         res.status(500).json({ error: error.message });
