@@ -10,14 +10,15 @@ const listIdProduk = [
   42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
 ];
 
+const API_BASE_URL = import.meta.env.VITE_REACT_APP_API_URL;
 const endpointMap = {
-  "buku-sakti": "http://192.168.117.112:3001/api/buku-sakti",
-  76: "http://192.168.117.112:3001/api/buku-sakti",
-  78: "http://192.168.117.112:3001/api/soal-koding",
-  82: "http://192.168.117.112:3001/api/soal-referensi",
-  16: "http://192.168.117.112:3001/api/soal-kuis",
-  77: "http://192.168.117.112:3001/api/paket-intensif",
-  80: "http://192.168.117.112:3001/api/soal-racing",
+  "buku-sakti": `${API_BASE_URL}/buku-sakti`,
+  76: `${API_BASE_URL}/buku-sakti`,
+  78: `${API_BASE_URL}/soal-koding`,
+  82: `${API_BASE_URL}/soal-referensi`,
+  16: `${API_BASE_URL}/soal-kuis`,
+  77: `${API_BASE_URL}/paket-intensif`,
+  80: `${API_BASE_URL}/soal-racing`,
 };
 
 const CategoryCard = ({ kategori }) => {
