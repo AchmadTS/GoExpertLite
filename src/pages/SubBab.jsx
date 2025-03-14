@@ -154,7 +154,7 @@ const SubBab = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-gray-100 flex select-none relative">
+    <div className="w-full min-h-screen bg-gray-100 flex relative">
       <div className="w-1/4 bg-red-600 text-white p-5 hidden md:block">
         <h3 className="font-bold text-lg">Mata Uji Saat Ini</h3>
         <p className="text-sm">
