@@ -108,32 +108,24 @@ const Soal = () => {
   useEffect(() => {
     const apiUrl =
       endpointMap[String(selectedMenu)] || endpointMap["buku-sakti"];
+
     const payload = {
-      list_id_produk: listIdProduk,
+      list_id_produk: JSON.stringify(listIdProduk),
       no_register: "070120011601",
       tahun_ajaran: "2024/2025",
       id_sekolah: 0,
     };
 
+    const queryString = new URLSearchParams(payload).toString();
+    const fullUrl = `${apiUrl}?${queryString}`;
+
     const fetchData = async () => {
       try {
-        const response = await fetch(apiUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
+        const response = await fetch(fullUrl, {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
         });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
         const result = await response.json();
-        if (!result.data) {
-          throw new Error("Invalid data structure from API");
-        }
-
         const categories = Object.entries(result.data).map(
           ([kategoriName, soalArray]) => {
             const firstSoal = soalArray[0] || {};
@@ -145,11 +137,9 @@ const Soal = () => {
             };
           }
         );
-
         setData(categories);
       } catch (error) {
         console.error("Error fetching data:", error);
-        setData([]);
       }
     };
 

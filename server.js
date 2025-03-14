@@ -1,7 +1,7 @@
-/* eslint-disable no-unused-vars */
 import express from "express";
 import { request } from "undici";
 import cors from "cors";
+import querystring from "querystring";
 
 const app = express();
 app.use(express.json());
@@ -16,7 +16,7 @@ const remoteEndpoints = {
     "soal-racing": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-racing"
 };
 
-app.post("/api/:route", async (req, res) => {
+app.get("/api/:route", async (req, res) => {
     const routeName = req.params.route;
     const targetUrl = remoteEndpoints[routeName];
 
@@ -24,29 +24,26 @@ app.post("/api/:route", async (req, res) => {
         return res.status(404).json({ error: "Endpoint not found" });
     }
 
-    const payload = JSON.stringify(req.body);
+    const queryParams = querystring.stringify(req.query);
+    const fullUrl = `${targetUrl}?${queryParams}`;
 
     try {
-        const { statusCode, headers, body } = await request(targetUrl, {
-            method: "POST",
+        const { statusCode, headers, body } = await request(fullUrl, {
+            method: "GET",
             headers: {
                 "Content-Type": "application/json",
-                "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
-                // eslint-disable-next-line no-undef
-                "Content-Length": Buffer.byteLength(payload),
-            },
-            body: payload,
+                "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124"
+            }
         });
 
         let data = "";
         for await (const chunk of body) {
             data += chunk;
         }
-
-        res.status(statusCode).json(JSON.parse(data));
+        res.status(statusCode).set(headers).send(data);
 
     } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("Error fetching data with undici:", error);
         res.status(500).json({ error: error.message });
     }
 });
