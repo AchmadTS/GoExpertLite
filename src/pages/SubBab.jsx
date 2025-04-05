@@ -295,11 +295,18 @@ const SubBab = () => {
                 className="text-gray-800 text-base"
                 dangerouslySetInnerHTML={{ __html: soalWithImages }}
               />
-              {!soalWithImages.includes("<img") && currentSoal.soal_img && (
+              {currentSoal.soal_img && !soalWithImages.includes("<img") && (
                 <img
                   src={currentSoal.soal_img}
                   alt="Soal"
                   className="mt-2 max-w-full mx-auto rounded-lg shadow-md"
+                  onError={(e) => {
+                    e.target.style.display = "none";
+                    console.warn(
+                      "Gagal load gambar soal:",
+                      currentSoal.soal_img
+                    );
+                  }}
                 />
               )}
             </div>
