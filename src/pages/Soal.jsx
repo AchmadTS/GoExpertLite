@@ -18,7 +18,7 @@ const endpointMap = {
   16: API_BASE_URL,
   77: API_BASE_URL,
   80: API_BASE_URL,
-};
+}; 
 
 const CategoryCard = ({ kategori }) => {
   const navigate = useNavigate();
