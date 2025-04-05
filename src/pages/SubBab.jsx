@@ -19,7 +19,7 @@ const SubBab = () => {
   const [showNumberList, setShowNumberList] = useState(false);
   const [loading, setLoading] = useState(true);
   const baseMediaUrlWacana =
-    "https://assets.ganeshaoperationexpert.com/banksoal/media/";
+    "https://assets.ganeshaoperationexpert.com/banksoal/media";
   const baseMediaUrl =
     "https://assets.ganeshaoperationexpert.com/banksoal/media";
 
