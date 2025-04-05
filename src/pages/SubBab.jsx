@@ -281,9 +281,13 @@ const SubBab = () => {
               />
               {!wacanaWithImages.includes("<img") && currentSoal.wacana_img && (
                 <img
-                  src={currentSoal.wacana_img}
+                  src={decodeURIComponent(currentSoal.wacana_img?.trim())}
                   alt="Wacana"
                   className="mt-2 max-w-full mx-auto rounded-lg shadow-md"
+                  onError={(e) => {
+                    console.error("Gagal load gambar:", currentSoal.wacana_img);
+                    e.target.style.display = "none";
+                  }}
                 />
               )}
             </div>
