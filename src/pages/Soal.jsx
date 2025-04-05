@@ -10,16 +10,14 @@ const listIdProduk = [
   42986, 33366, 38522, 39005, 102415, 102414, 38734, 33468, 33295,
 ];
 
-const API_BASE_URL = "https://go-expert-lite.vercel.app/api";
-
+const API_BASE_URL = "/api/proxy";
 const endpointMap = {
-  "buku-sakti": `${API_BASE_URL}/api/buku-sakti`,
-  76: `${API_BASE_URL}/api/buku-sakti`,
-  78: `${API_BASE_URL}/api/soal-koding`,
-  82: `${API_BASE_URL}/api/soal-referensi`,
-  16: `${API_BASE_URL}/api/soal-kuis`,
-  77: `${API_BASE_URL}/api/paket-intensif`,
-  80: `${API_BASE_URL}/api/soal-racing`,
+  "buku-sakti": API_BASE_URL,
+  78: API_BASE_URL,
+  82: API_BASE_URL,
+  16: API_BASE_URL,
+  77: API_BASE_URL,
+  80: API_BASE_URL,
 };
 
 const CategoryCard = ({ kategori }) => {
@@ -63,6 +61,8 @@ const CategoryCard = ({ kategori }) => {
           onClick={() => {
             if (soal.nama_jenis_produk === "e-Latihan Ekstra") {
               navigate(`/dashboard/daftarBab/${soal.id_bundel}`);
+            } else {
+              navigate(`/dashboard/bundel/${soal.id_bundel}`);
             }
           }}
         >
@@ -105,9 +105,10 @@ const Soal = () => {
   }, [queryMenu, selectedMenu]);
 
   useEffect(() => {
-    const apiUrl =
-      endpointMap[String(selectedMenu)] || endpointMap["buku-sakti"];
+    const apiUrl = endpointMap[selectedMenu] || endpointMap["buku-sakti"];
+
     const payload = {
+      route: String(selectedMenu) || "buku-sakti",
       list_id_produk: listIdProduk,
       no_register: "070120011601",
       tahun_ajaran: "2024/2025",
@@ -118,22 +119,15 @@ const Soal = () => {
       try {
         const response = await fetch(apiUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(payload),
         });
+
         const result = await response.json();
-        const categories = Object.entries(result.data).map(
-          ([kategoriName, soalArray]) => {
-            const firstSoal = soalArray[0] || {};
-            return {
-              kategori: kategoriName,
-              singkatan: firstSoal.singkatan || "",
-              icon: firstSoal.icon_mapel_web || "",
-              soal: soalArray,
-            };
-          }
-        );
-        setData(categories);
+        console.log("Response Data:", result);
+        setData(result.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -226,9 +220,17 @@ const Soal = () => {
       </div>
       <div className="p-4 flex-1">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-          {data.length > 0 ? (
-            data.map((kategori, index) => (
-              <CategoryCard key={index} kategori={kategori} />
+          {data && Object.keys(data).length > 0 ? (
+            Object.keys(data).map((kategori, index) => (
+              <CategoryCard
+                key={index}
+                kategori={{
+                  kategori,
+                  singkatan: data[kategori][0]?.singkatan || "",
+                  icon: data[kategori][0]?.icon_mapel_web || "",
+                  soal: data[kategori],
+                }}
+              />
             ))
           ) : (
             <p>Loading data...</p>

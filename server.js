@@ -1,8 +1,6 @@
 import express from "express";
 import { request } from "undici";
 import cors from "cors";
-import fs from "fs";
-import https from "https";
 
 const app = express();
 app.use(express.json());
@@ -17,40 +15,38 @@ const remoteEndpoints = {
     "soal-racing": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/daftar-bundel/soal-racing"
 };
 
-app.post("/api/:route", async (req, res) => {
+app.get("/api/:route", async (req, res) => {
     const routeName = req.params.route;
     const targetUrl = remoteEndpoints[routeName];
 
     if (!targetUrl) {
-        return res.status(404).json({ error: "Endpoint tidak ditemukan" });
+        return res.status(404).json({ error: "Endpoint not found" });
     }
 
     try {
-        const { statusCode, body } = await request(targetUrl, {
+        const { statusCode, headers, body } = await request(targetUrl, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
-                "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124",
+                "x-api-key": "9bbdb53d-ddca-478c-aba6-716f0a36c124"
             },
+            body: JSON.stringify(req.body)
         });
 
         let data = "";
         for await (const chunk of body) {
             data += chunk;
         }
+        res.status(statusCode).set(headers).send(data);
 
-        res.status(statusCode).json(JSON.parse(data));
     } catch (error) {
         console.error("Error fetching data:", error);
-        res.status(500).json({ error: "Gagal mengambil data dari server" });
+        res.status(500).json({ error: error.message });
     }
 });
 
-const options = {
-    key: fs.readFileSync("/path/to/your/private-key.pem"),
-    cert: fs.readFileSync("/path/to/your/certificate.pem")
-};
-
-https.createServer(options, app).listen(3001, () => {
-    console.log("Proxy server berjalan di port 3001 dengan HTTPS");
+// eslint-disable-next-line no-undef
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+    console.log(`Proxy server running on port ${PORT}`);
 });
